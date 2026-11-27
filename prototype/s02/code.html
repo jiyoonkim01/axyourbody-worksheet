@@ -27,7 +27,7 @@
 <!-- Warm Editorial Scrim & Elevated Bottom Sheet Container -->
 <div class="fixed inset-0 z-50 flex flex-col justify-end bg-[#1c1c1c]/40 backdrop-blur-[2px] transition-opacity duration-300" id="busyWeekOverlay">
 <!-- Click Outside Dismiss Area -->
-<button aria-label="바텀시트 닫기" class="w-full flex-1 cursor-default focus:outline-none" id="scrimDismiss" type="button"></button>
+<button aria-label="바텀시트 닫기" class="w-full flex-1 cursor-default focus:outline-none" data-goto="s01" type="button"></button>
 <!-- Warm Paper Bottom Sheet Modal -->
 <div class="w-full max-w-[480px] mx-auto bg-canvas rounded-t-[28px] shadow-[0_-12px_40px_rgba(28,28,28,0.12)] pt-3 pb-8 px-margin flex flex-col transform transition-transform duration-300 ease-out will-change-transform animate-[slideUp_0.35s_cubic-bezier(0.16,1,0.3,1)]">
 <!-- Tactile Drag Handle -->
@@ -59,9 +59,14 @@
 <p class="font-label-md text-label-md text-ink-primary">11월 23일 (월) ~ 11월 29일 (일)</p>
 </div>
 </div>
-<button class="px-3 py-1.5 rounded-full bg-surface-subtle text-ink-secondary hover:text-ink-primary font-label-sm text-label-sm transition-colors active:scale-95" type="button">
+<button aria-controls="periodOptions" aria-expanded="false" class="px-3 min-h-[44px] rounded-full bg-surface-subtle text-ink-secondary hover:text-ink-primary font-label-sm text-label-sm transition-colors active:scale-95" data-action="disclose" data-target="#periodOptions" type="button">
           기간 변경
         </button>
+</div>
+<div class="flex flex-wrap gap-2 mb-3" data-group="period" hidden id="periodOptions" role="group" aria-label="적용 기간 고르기">
+<button aria-pressed="true" class="px-4 min-h-[44px] rounded-full bg-surface text-ink-secondary font-label-md text-label-md shadow-sm" data-action="select" type="button">이번 주만</button>
+<button aria-pressed="false" class="px-4 min-h-[44px] rounded-full bg-surface text-ink-secondary font-label-md text-label-md shadow-sm" data-action="select" type="button">다음 주까지</button>
+<button aria-pressed="false" class="px-4 min-h-[44px] rounded-full bg-surface text-ink-secondary font-label-md text-label-md shadow-sm" data-action="select" type="button">당분간 계속</button>
 </div>
 <!-- Gentle Custom Recommendation Box (Delight Card) -->
 <div class="bg-surface-container-low rounded-xl p-4 shadow-sm space-y-3 mb-6 relative overflow-hidden">
@@ -97,73 +102,146 @@
 <!-- Interactive Decision Actions -->
 <div class="space-y-2.5 pt-1">
 <!-- Primary Pill Action Button: Oura Inspired tactile dark/blue -->
-<button class="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg shadow-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden group" id="btnStartQuickRoutine" type="button">
+<button class="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg shadow-sm active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative overflow-hidden group" data-goto="s03" data-msg="이번 주는 5분 루틴으로 바꿨어요" type="button">
 <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">bolt</span>
 <span>5분 루틴 바로 하기</span>
 </button>
 <!-- Secondary Inline Relief Button: No guilt postpone -->
-<button class="w-full min-h-[48px] py-3 px-4 rounded-full text-ink-caption hover:text-ink-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5 active:bg-surface-subtle/50" id="btnDismissPostpone" type="button">
+<button class="w-full min-h-[48px] py-3 px-4 rounded-full text-ink-caption hover:text-ink-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5 active:bg-surface-subtle/50" data-goto="s01" data-msg="오늘 계획은 다음으로 미뤄 둘게요" type="button">
 <span class="material-symbols-outlined text-[18px]">bedtime</span>
 <span>오늘은 편히 쉬고 다음에 할게요</span>
 </button>
 </div>
 </div>
 </div>
-<!-- Reassuring Inline Feedback Toast (Appears upon deferring) -->
-<div class="fixed top-20 left-1/2 -translate-x-1/2 max-w-[90%] z-50 pointer-events-none transition-all duration-300 opacity-0 transform -translate-y-2" id="comfortToast">
-<div class="bg-ink-primary text-surface px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[18px] text-secondary-container">check_circle</span>
-<span class="font-label-md text-label-md">오늘 계획을 '충전 휴식'으로 부드럽게 변경했어요.</span>
 </div>
-</div>
-</div>
+</main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="daily-home" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="routines-and-workouts" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="weekly-review" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
 <script>
-  (function() {
-    const overlay = document.getElementById('busyWeekOverlay');
-    const scrimDismiss = document.getElementById('scrimDismiss');
-    const btnStart = document.getElementById('btnStartQuickRoutine');
-    const btnPostpone = document.getElementById('btnDismissPostpone');
-    const toast = document.getElementById('comfortToast');
-
-    function closeSheetWithToast(message) {
-      if (toast && message) {
-        toast.querySelector('span:last-child').textContent = message;
-        toast.classList.remove('opacity-0', '-translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', '-translate-y-2');
-        }, 3200);
-      }
-      
-      if (overlay) {
-        overlay.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => {
-          overlay.style.display = 'none';
-        }, 300);
-      }
-    }
-
-    if (scrimDismiss) {
-      scrimDismiss.addEventListener('click', () => {
-        closeSheetWithToast('바쁜 주 설정이 보관되었습니다.');
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
+  }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
       });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
     }
-
-    if (btnPostpone) {
-      btnPostpone.addEventListener('click', () => {
-        closeSheetWithToast('오늘 하루도 고생 많으셨어요. 푹 쉬세요.');
-      });
-    }
-
-    if (btnStart) {
-      btnStart.addEventListener('click', () => {
-        btnStart.classList.add('scale-95');
-        setTimeout(() => {
-          btnStart.classList.remove('scale-95');
-          closeSheetWithToast('5분 이완 루틴을 준비합니다.');
-        }, 150);
-      });
-    }
-  })();
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="daily-home" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="routines-and-workouts" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="weekly-review" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav></body></html>
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

@@ -7,7 +7,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-</head><body class="bg-ink-primary text-canvas font-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-ink-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-14 px-margin max-w-[480px] mx-auto flex items-center justify-between text-canvas"><button aria-label="운동 닫기" class="w-11 h-11 -ml-space-xs flex items-center justify-center text-canvas hover:text-white/80 active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">close</span></button><div class="flex flex-col items-center justify-center text-center"><div class="flex items-center gap-1 font-label-sm text-label-sm text-ink-caption"><span>운동하기</span><span class="text-[10px]">›</span><span>자세 루틴</span><span class="text-[10px]">›</span><span class="text-canvas font-medium">영상 2/2</span></div><h1 class="font-title-md text-title-md text-canvas tracking-tight">S05 Workout Player</h1></div><div class="flex items-center justify-end w-11 h-11"><button aria-label="음소거 전환" class="w-11 h-11 flex items-center justify-center text-ink-caption hover:text-canvas transition-colors"><span class="material-symbols-outlined text-[22px]">volume_up</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full max-w-[480px] mx-auto pt-14 pb-safe bg-ink-primary text-canvas"><div class="flex flex-col w-full text-canvas">
+</head><body class="bg-ink-primary text-canvas font-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-ink-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-14 px-margin max-w-[480px] mx-auto flex items-center justify-between text-canvas"><button aria-label="운동 닫기" class="w-11 h-11 -ml-space-xs flex items-center justify-center text-canvas hover:text-white/80 active:scale-95 transition-all" data-goto="s04"><span class="material-symbols-outlined text-[24px]">close</span></button><div class="flex flex-col items-center justify-center text-center"><div class="flex items-center gap-1 font-label-sm text-label-sm text-ink-caption"><span>운동하기</span><span class="text-[10px]">›</span><span>자세 루틴</span><span class="text-[10px]">›</span><span class="text-canvas font-medium">영상 2/2</span></div><h1 class="font-title-md text-title-md text-canvas tracking-tight">S05 Workout Player</h1></div><div class="flex items-center justify-end w-11 h-11"><button aria-label="음소거 전환" aria-pressed="false" data-action="toggle" data-keep-style="" data-msg-on="소리를 껐어요" data-msg-off="소리를 켰어요" class="w-11 h-11 flex items-center justify-center text-ink-caption hover:text-canvas transition-colors" id="mute-btn"><span class="material-symbols-outlined text-[22px]" id="mute-icon">volume_up</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full max-w-[480px] mx-auto pt-14 pb-safe bg-ink-primary text-canvas"><div class="flex flex-col w-full text-canvas">
 <!-- Active Player Error Recovery Stage -->
 <section class="relative w-full aspect-[4/3] bg-ink-primary overflow-hidden flex flex-col justify-between p-space-md shadow-inner">
 <!-- Blurred / Stilled background video frame -->
@@ -19,7 +19,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-gold-soft animate-pulse"></span>
 <span class="font-label-sm text-label-sm text-surface-container-high tracking-wider uppercase">0:50 / 2:40 보존됨</span>
 </div>
-<button aria-label="재생 정보" class="w-8 h-8 rounded-full bg-ink-primary/60 backdrop-blur-md flex items-center justify-center text-ink-caption hover:text-canvas transition-colors active:scale-95" id="videoInfoBtn" type="button">
+<button aria-label="재생 정보" data-action="toast" data-msg="멈춘 위치를 그대로 보관하고 있어요" class="w-8 h-8 rounded-full bg-ink-primary/60 backdrop-blur-md flex items-center justify-center text-ink-caption hover:text-canvas transition-colors active:scale-95" id="videoInfoBtn" type="button">
 <span class="material-symbols-outlined text-[18px]">info</span>
 </button>
 </div>
@@ -37,7 +37,7 @@
         동일한 부위(<span class="text-canvas font-medium">목·어깨 이완</span>)의 검증된 대체 영상으로 바로 이어갈 수 있습니다.
       </p>
 <div class="flex items-center gap-2">
-<button class="flex-1 h-10 rounded-full bg-surface-subtle/15 hover:bg-surface-subtle/25 active:scale-95 transition-all text-canvas font-label-md text-label-md flex items-center justify-center gap-1" id="retryPlayerBtn" type="button">
+<button class="flex-1 h-10 rounded-full bg-surface-subtle/15 hover:bg-surface-subtle/25 active:scale-95 transition-all text-canvas font-label-md text-label-md flex items-center justify-center gap-1" data-goto="s05_1" data-msg="영상을 다시 불러올게요" id="retryPlayerBtn" type="button">
 <span class="material-symbols-outlined text-[16px]">refresh</span>
 <span>다시 시도</span>
 </button>
@@ -75,8 +75,8 @@
 </div>
 </div>
 <!-- Movement Key Technique Reminder (While Deciding) -->
-<details class="group w-full bg-surface/5 rounded-xl transition-all open:bg-surface/10 overflow-hidden" open="">
-<summary class="list-none flex items-center justify-between p-space-md cursor-pointer select-none">
+<details class="group w-full bg-surface/5 rounded-xl transition-all open:bg-surface/10 overflow-hidden" id="pointDetails" open="">
+<summary aria-expanded="true" class="list-none flex items-center justify-between p-space-md cursor-pointer select-none">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-gold-soft text-[18px]">accessibility_new</span>
 <span class="font-label-lg text-label-lg text-canvas">지금 동작 포인트</span>
@@ -141,7 +141,7 @@
 <!-- Action Button inside Card -->
 <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between">
 <span class="font-label-sm text-label-sm text-ink-caption">현재 선택됨</span>
-<button class="h-9 px-4 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all" type="button">
+<button class="h-9 px-4 rounded-full bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1 hover:brightness-110 active:scale-95 transition-all" data-goto="s06" data-msg="추천 영상으로 이어갈게요" type="button">
 <span>이 영상으로 재생</span>
 <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
 </button>
@@ -183,7 +183,7 @@
 </div>
 <div class="mt-3.5 pt-3 border-t border-white/5 flex items-center justify-between">
 <span class="font-label-sm text-label-sm text-ink-caption">맨몸으로 진행하기</span>
-<button class="h-9 px-4 rounded-full bg-surface-subtle/15 text-canvas font-label-md text-label-md flex items-center gap-1 hover:bg-surface-subtle/25 active:scale-95 transition-all" type="button">
+<button class="h-9 px-4 rounded-full bg-surface-subtle/15 text-canvas font-label-md text-label-md flex items-center gap-1 hover:bg-surface-subtle/25 active:scale-95 transition-all" data-goto="s06" data-msg="맨몸 동작 영상으로 이어갈게요" type="button">
 <span>선택하기</span>
 <span class="material-symbols-outlined text-[15px]">chevron_right</span>
 </button>
@@ -191,14 +191,14 @@
 </div>
 <!-- Continuity Fallback Actions -->
 <div class="w-full flex flex-col gap-2 mt-1">
-<button class="w-full min-h-[48px] rounded-full bg-surface-subtle/10 hover:bg-surface-subtle/15 active:scale-98 transition-all px-space-md flex items-center justify-between text-ink-caption hover:text-canvas" id="skipToNextStepBtn" type="button">
+<button class="w-full min-h-[48px] rounded-full bg-surface-subtle/10 hover:bg-surface-subtle/15 active:scale-98 transition-all px-space-md flex items-center justify-between text-ink-caption hover:text-canvas" data-goto="s06" data-msg="이 동작은 건너뛰고 마무리할게요" id="skipToNextStepBtn" type="button">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-[18px]">skip_next</span>
 <span class="font-label-md text-label-md">영상 건너뛰고 다음 동작 진행 (3/3단계로 이동)</span>
 </div>
 <span class="material-symbols-outlined text-[16px]">arrow_forward_ios</span>
 </button>
-<button class="w-full py-2.5 text-center font-label-md text-label-md text-ink-caption hover:text-canvas underline underline-offset-4 decoration-white/20 hover:decoration-white transition-all" id="saveAndExitBtn" type="button">
+<button class="w-full py-2.5 text-center font-label-md text-label-md text-ink-caption hover:text-canvas underline underline-offset-4 decoration-white/20 hover:decoration-white transition-all" data-goto="s06" data-msg="지금까지 한 기록을 저장했어요" id="saveAndExitBtn" type="button">
         지금까지 진행한 기록 저장하고 루틴 종료하기
       </button>
 </div>
@@ -213,11 +213,11 @@
 <div class="sticky bottom-0 z-40 w-full bg-ink-primary/95 backdrop-blur-xl border-t border-white/10 px-margin py-3 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.4)]">
 <div class="flex items-center gap-3">
 <!-- Skip Action (Subtle) -->
-<button class="h-12 px-4 rounded-full bg-surface-subtle/10 hover:bg-surface-subtle/20 active:scale-95 transition-all text-ink-caption hover:text-canvas font-label-md text-label-md flex items-center justify-center whitespace-nowrap" id="stickySkipBtn" type="button">
+<button class="h-12 px-4 rounded-full bg-surface-subtle/10 hover:bg-surface-subtle/20 active:scale-95 transition-all text-ink-caption hover:text-canvas font-label-md text-label-md flex items-center justify-center whitespace-nowrap" data-goto="s06" data-msg="이 동작은 건너뛰고 마무리할게요" id="stickySkipBtn" type="button">
 <span>건너뛰기</span>
 </button>
 <!-- Primary Action (Oura Blue Pill #2a72de) -->
-<button class="flex-1 h-12 rounded-full bg-primary-container hover:brightness-105 active:scale-98 transition-all text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_2px_8px_rgba(42,114,222,0.35)]" id="stickyContinueBtn" type="button">
+<button class="flex-1 h-12 rounded-full bg-primary-container hover:brightness-105 active:scale-98 transition-all text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_2px_8px_rgba(42,114,222,0.35)]" data-goto="s06" data-msg="추천 영상으로 이어갈게요" id="stickyContinueBtn" type="button">
 <span class="material-symbols-outlined text-[19px]">play_circle</span>
 <span>추천 영상으로 바로 이어하기</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -254,44 +254,168 @@
       }
     }
 
-    document.getElementById('retryPlayerBtn')?.addEventListener('click', function() {
+    // 다시 시도: 아이콘을 돌린 뒤 영상 따라 하기로 돌아갑니다 (이동은 data-goto)
+    document.getElementById('retryPlayerBtn').addEventListener('click', function() {
       const icon = this.querySelector('.material-symbols-outlined');
-      if (icon) {
-        icon.classList.add('animate-spin');
-        setTimeout(() => {
-          icon.classList.remove('animate-spin');
-          // Smooth scroll down to alternatives if retry cannot reconnect
-          document.getElementById('altOption1')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 800);
-      }
+      if (icon) icon.classList.add('animate-spin');
     });
 
-    document.getElementById('selectAltBtn')?.addEventListener('click', function() {
-      document.getElementById('altOption1')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('selectAltBtn').addEventListener('click', function() {
+      document.getElementById('altOption1').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    document.getElementById('stickyContinueBtn')?.addEventListener('click', function() {
-      this.classList.add('scale-95');
-      setTimeout(() => {
-        this.classList.remove('scale-95');
-        // Simulated seamless transition back to player stream
-        alert('대체 영상의 0분 50초 지점부터 운동을 이어서 진행합니다.');
-      }, 150);
+    // 이어하기 문구에 고른 영상이 반영되도록 카드 선택 상태를 함께 표시
+    ['altOption1', 'altOption2'].forEach(function (id, i) {
+      const card = document.getElementById(id);
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      card.addEventListener('click', function () {
+        document.getElementById('altOption1').setAttribute('aria-pressed', String(i === 0));
+        document.getElementById('altOption2').setAttribute('aria-pressed', String(i === 1));
+      });
     });
 
-    document.getElementById('skipToNextStepBtn')?.addEventListener('click', function() {
-      if (confirm('현재 동작(2/2)을 완료 처리하고 다음 마무리 이완(3단계)으로 이동할까요?')) {
-        alert('3단계 마무리 호흡으로 이동합니다.');
-      }
+    // 동작 포인트 펼침 상태
+    const pointDetails = document.getElementById('pointDetails');
+    pointDetails.addEventListener('toggle', function () {
+      pointDetails.querySelector('summary').setAttribute('aria-expanded', String(pointDetails.open));
     });
 
-    document.getElementById('stickySkipBtn')?.addEventListener('click', function() {
-      document.getElementById('skipToNextStepBtn')?.click();
-    });
-
-    document.getElementById('saveAndExitBtn')?.addEventListener('click', function() {
-      alert('지금까지 기록(0:50)이 저장되었습니다. 편안한 휴식을 취하세요.');
-      history.back();
+    // 소리 아이콘 (proto-kit이 aria-pressed를 바꾼 뒤에 읽습니다)
+    document.getElementById('mute-btn').addEventListener('click', function () {
+      const b = this;
+      setTimeout(function () {
+        document.getElementById('mute-icon').textContent = b.getAttribute('aria-pressed') === 'true' ? 'volume_off' : 'volume_up';
+      }, 0);
     });
   </script>
-</div></main></body></html>
+</div></main><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
+  }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

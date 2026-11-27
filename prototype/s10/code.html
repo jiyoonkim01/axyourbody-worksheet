@@ -22,14 +22,14 @@
 <!-- Week Switcher Header -->
 <section class="flex items-center justify-between pt-1 pb-2">
 <div class="flex items-center gap-1.5">
-<button aria-label="이전 주" class="w-8 h-8 flex items-center justify-center rounded-full bg-surface text-ink-primary hover:bg-surface-subtle transition-colors" type="button">
+<button aria-label="이전 주" data-action="toast" data-msg="프로토타입에서는 이번 주만 볼 수 있어요" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface text-ink-primary hover:bg-surface-subtle transition-colors" type="button">
 <span class="material-symbols-outlined text-[18px]">chevron_left</span>
 </button>
 <div class="flex items-center gap-1.5 px-1">
 <span class="font-title-md text-title-md text-ink-primary tracking-tight">11월 4주 · 11/23 ~ 11/29</span>
 <span class="material-symbols-outlined text-[17px] text-ink-caption">calendar_today</span>
 </div>
-<button aria-label="다음 주" class="w-8 h-8 flex items-center justify-center rounded-full bg-surface text-ink-caption opacity-40 cursor-not-allowed" type="button">
+<button aria-label="다음 주" aria-disabled="true" data-action="toast" data-msg="다음 주는 아직 오지 않았어요" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface text-ink-caption opacity-40 cursor-not-allowed" type="button">
 <span class="material-symbols-outlined text-[18px]">chevron_right</span>
 </button>
 </div>
@@ -39,7 +39,7 @@
 <section class="flex flex-col gap-3">
 <div class="flex items-center justify-between border-b-0">
 <div class="flex items-center gap-6">
-<a class="relative pb-2 font-body-md text-body-md text-ink-caption hover:text-ink-primary transition-colors" data-path="s09-이번-주-·-운동-일정" href="#">
+<a class="relative pb-2 font-body-md text-body-md text-ink-caption hover:text-ink-primary transition-colors" role="tab" aria-selected="false" data-goto="s09" href="#">
           운동 일정
         </a>
 <div class="relative pb-2 font-headline-md text-[17px] text-ink-primary">
@@ -48,11 +48,12 @@
 </div>
 </div>
 <!-- 4주 / 12주 Period Pill Toggles -->
-<div aria-label="기간 선택" class="flex items-center bg-surface-subtle p-0.5 rounded-full" role="tablist">
-<button aria-selected="true" class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-ink-primary text-surface shadow-sm transition-all" type="button">4주</button>
-<button aria-selected="false" class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-ink-secondary hover:text-ink-primary transition-colors" type="button">12주</button>
+<div aria-label="기간 선택" class="flex items-center bg-surface-subtle p-0.5 rounded-full" role="tablist" data-group="s10-period">
+<button role="tab" aria-selected="true" data-action="tab" class="px-3 min-h-[40px] rounded-full font-label-sm text-label-sm text-ink-secondary hover:text-ink-primary transition-colors" type="button">4주</button>
+<button role="tab" aria-selected="false" data-action="tab" data-target="#s10-12w-note" aria-controls="s10-12w-note" class="px-3 min-h-[40px] rounded-full font-label-sm text-label-sm text-ink-secondary hover:text-ink-primary transition-colors" type="button">12주</button>
 </div>
 </div>
+<p id="s10-12w-note" hidden role="status" class="bg-surface-subtle/80 rounded-lg px-3.5 py-3 font-body-sm text-body-sm text-ink-secondary leading-relaxed">12주 흐름은 기록이 더 모이면 보여 드릴게요. 지금은 4주 흐름을 보여 드려요.</p>
 </section>
 <!-- Top Priority: Pain Change Graph Card (통증 부위별 변화) -->
 <section class="bg-surface rounded-xl p-5 shadow-sm space-y-4">
@@ -241,7 +242,7 @@
 <span class="font-label-sm text-label-sm text-ink-caption uppercase tracking-wider">Secondary Metrics</span>
 <h3 class="font-headline-md text-headline-md text-ink-primary">체중 · 체지방</h3>
 </div>
-<button class="h-9 px-3.5 rounded-full bg-surface-subtle hover:bg-surface-container text-ink-primary font-label-md text-label-md transition-colors flex items-center gap-1" type="button"><span class="font-label-sm text-[11px] text-ink-caption font-normal mr-0.5">최근 11/18 ·</span><span class="material-symbols-outlined text-[16px]">scale</span><span>체중 재기</span></button>
+<button data-goto="x04" class="min-h-[44px] px-3.5 rounded-full bg-surface-subtle hover:bg-surface-container text-ink-primary font-label-md text-label-md transition-colors flex items-center gap-1" type="button"><span class="font-label-sm text-[11px] text-ink-caption font-normal mr-0.5">최근 11/18 ·</span><span class="material-symbols-outlined text-[16px]">scale</span><span>체중 재기</span></button>
 </div>
 <!-- Editorial Stance: Posture > Weight -->
 <div class="px-3 py-2 bg-surface-container-low/70 rounded-lg flex items-center gap-2">
@@ -298,7 +299,7 @@
 </section>
 <!-- Action CTA & Editorial Philosophy -->
 <section class="space-y-3 pt-2">
-<a class="w-full min-h-[48px] px-6 py-3.5 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all shadow-[0_2px_8px_rgba(0,0,0,0.12)]" data-path="s09-이번-주-·-운동-일정" href="#">
+<a class="w-full min-h-[48px] px-6 py-3.5 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all shadow-[0_2px_8px_rgba(0,0,0,0.12)]" data-goto="s09" href="#">
 <span>다음 주 운동 일정 조정하기</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </a>
@@ -309,4 +310,133 @@
       </p>
 </div>
 </section>
-</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s01-오늘" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s03-운동하기" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="s09-이번-주-·-운동-일정" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav></body></html>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s01-오늘" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s03-운동하기" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="s09-이번-주-·-운동-일정" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
+  }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

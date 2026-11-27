@@ -14,7 +14,7 @@
 </div>
 </section>
 <!-- 상황 카드 (수면 / 컨디션 인지: 자책 없는 따스한 가이드) -->
-<section class="bg-surface rounded-xl p-space-md shadow-sm relative overflow-hidden transition-all duration-300">
+<section aria-label="오늘 몸 상태 남기기" class="bg-surface rounded-xl p-space-md shadow-sm relative overflow-hidden transition-all duration-300 cursor-pointer hover:bg-surface-container-low" data-goto="s08" role="button" tabindex="0">
 <div class="flex items-start gap-3.5">
 <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center shrink-0 text-secondary">
 <span class="material-symbols-outlined text-[22px]">bedtime</span>
@@ -29,6 +29,7 @@
           평소보다 덜 잔 날이에요. 무리하지 않게 5분만 부드럽게 풀어볼까요?
         </p>
 </div>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-ink-caption self-center shrink-0">chevron_right</span>
 </div>
 </section>
 <!-- 오늘 운동 추천 카드 -->
@@ -73,7 +74,7 @@
 </div>
 </div>
 <!-- 메인 CTA 버튼 -->
-<button class="w-full h-12 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" onclick="toggleStartMock()" type="button">
+<button class="w-full h-12 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" data-goto="s04" type="button">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
 <span>운동 시작</span>
 </button>
@@ -89,7 +90,7 @@
 <span class="font-label-sm text-label-sm text-ink-caption">잠시 루틴 강도를 낮춰도 괜찮아요</span>
 </div>
 </div>
-<button class="shrink-0 px-3 py-2 text-ink-primary font-label-md text-label-md flex items-center gap-0.5 rounded-full hover:bg-surface-subtle transition-colors" id="open-busy-modal" onclick="openBusySheet()" type="button">
+<button class="shrink-0 px-3 py-2 min-h-[44px] text-ink-primary font-label-md text-label-md flex items-center gap-0.5 rounded-full hover:bg-surface-subtle transition-colors" data-goto="s02" type="button">
 <span>이번 주는 바빠요</span>
 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
 </button>
@@ -106,7 +107,7 @@
 <!-- 끼니 3칸 그리드 (아침 / 점심 / 저녁) -->
 <div class="flex flex-col gap-2">
 <!-- 아침 -->
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low transition-colors hover:bg-surface-container cursor-pointer min-h-[48px]" data-goto="s11" role="button" tabindex="0">
 <div class="flex items-center gap-3 min-w-0">
 <div class="w-7 h-7 rounded-full bg-secondary-container/60 text-secondary flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
@@ -122,7 +123,7 @@
 <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-caption">가벼움</span>
 </div>
 <!-- 점심 -->
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low transition-colors hover:bg-surface-container cursor-pointer min-h-[48px]" data-goto="s11" role="button" tabindex="0">
 <div class="flex items-center gap-3 min-w-0">
 <div class="w-7 h-7 rounded-full bg-secondary-container/60 text-secondary flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
@@ -151,13 +152,13 @@
 <p class="font-body-sm text-body-sm text-ink-caption truncate">여유가 생길 때 가볍게 남겨보세요</p>
 </div>
 </div>
-<button class="font-label-sm text-label-sm text-primary-container px-2 py-1 rounded-full hover:bg-primary-fixed/30 transition-colors" onclick="openMealSheet()" type="button">
+<button class="font-label-sm text-label-sm text-primary-container px-3 min-h-[44px] rounded-full hover:bg-primary-fixed/30 transition-colors" data-goto="s11" type="button">
           기록하기
         </button>
 </div>
 </div>
 <!-- 먹은 것 남기기 보조 CTA -->
-<button class="w-full h-11 rounded-full bg-surface-container-high/60 text-ink-primary font-label-md text-label-md flex items-center justify-center gap-1.5 hover:bg-surface-container-highest transition-colors active:scale-[0.99]" onclick="openMealSheet()" type="button">
+<button class="w-full h-11 rounded-full bg-surface-container-high/60 text-ink-primary font-label-md text-label-md flex items-center justify-center gap-1.5 hover:bg-surface-container-highest transition-colors active:scale-[0.99]" data-goto="s11" type="button">
 <span class="material-symbols-outlined text-[18px]">add</span>
 <span>먹은 것 남기기</span>
 </button>
@@ -167,154 +168,134 @@
 <span class="material-symbols-outlined text-[16px] text-sage-pale">eco</span>
 <span>스스로를 다그치지 않는 날, 그것만으로 충분해요</span>
 </div>
-<!-- '이번 주는 바빠요' 바텀 모달 시트 -->
-<div class="fixed inset-0 z-50 flex flex-col justify-end bg-ink-primary/30 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300" id="busy-sheet">
-<div class="bg-surface rounded-t-2xl max-w-[480px] w-full mx-auto p-space-lg flex flex-col gap-4 shadow-xl transform translate-y-full transition-transform duration-300">
-<div class="w-10 h-1 bg-surface-container rounded-full mx-auto -mt-2"></div>
-<div class="flex items-start justify-between">
-<div class="flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-secondary font-medium">유연한 일정 조율</span>
-<h3 class="font-headline-md text-headline-md text-ink-primary">바쁜 주간 모드로 변경</h3>
 </div>
-<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-ink-caption hover:text-ink-primary" onclick="closeBusySheet()" type="button">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<p class="font-body-md text-body-md text-ink-secondary leading-relaxed break-keep">
-        일이 몰려 체력이 빠질 땐 운동 목표를 1분 호흡이나 스트레칭으로 자동 완화합니다. 결석이나 실패로 기록되지 않습니다.
-      </p>
-<div class="flex flex-col gap-2 pt-2">
-<button class="w-full h-12 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg flex items-center justify-center gap-2" onclick="applyBusyMode()" type="button">
-<span>이번 주는 3분 호흡만 할게요</span>
-</button>
-<button class="w-full h-12 rounded-full bg-surface-container text-ink-primary font-label-lg text-label-lg flex items-center justify-center" onclick="closeBusySheet()" type="button">
-<span>그대로 유지하기</span>
-</button>
-</div>
-</div>
-</div>
-<!-- '먹은 것 남기기' 간편 기록 시트 -->
-<div class="fixed inset-0 z-50 flex flex-col justify-end bg-ink-primary/30 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300" id="meal-sheet">
-<div class="bg-surface rounded-t-2xl max-w-[480px] w-full mx-auto p-space-lg flex flex-col gap-4 shadow-xl transform translate-y-full transition-transform duration-300">
-<div class="w-10 h-1 bg-surface-container rounded-full mx-auto -mt-2"></div>
-<div class="flex items-start justify-between">
-<div class="flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-ink-caption">초간편 저녁 기록</span>
-<h3 class="font-headline-md text-headline-md text-ink-primary">어떤 식사를 하셨나요?</h3>
-</div>
-<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-ink-caption hover:text-ink-primary" onclick="closeMealSheet()" type="button">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<!-- 빠른 선택 칩 -->
-<div class="flex flex-wrap gap-2 pt-1">
-<button class="meal-chip px-3 py-1.5 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md" onclick="selectMeal(this, '집밥·한식')" type="button">집밥·한식</button>
-<button class="meal-chip px-3 py-1.5 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md" onclick="selectMeal(this, '가벼운 샐러드')" type="button">가벼운 샐러드</button>
-<button class="meal-chip px-3 py-1.5 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md" onclick="selectMeal(this, '단백질 쉐이크')" type="button">단백질 쉐이크</button>
-<button class="meal-chip px-3 py-1.5 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md" onclick="selectMeal(this, '외식·회식')" type="button">외식·회식</button>
-</div>
-<div class="relative w-full">
-<input class="w-full h-12 px-4 rounded-xl bg-surface-container-low text-ink-primary font-body-md text-body-md placeholder:text-ink-caption focus:outline-none focus:ring-1 focus:ring-primary-container" id="meal-input" placeholder="직접 간단히 적기 (예: 현미밥에 된장국)" type="text"/>
-</div>
-<div class="flex gap-2 pt-2">
-<button class="flex-1 h-12 rounded-full bg-ink-primary text-surface font-label-lg text-label-lg flex items-center justify-center" onclick="saveMeal()" type="button">
-<span>기록 남기기</span>
-</button>
-</div>
-</div>
-</div>
-<!-- 간단 토스트 피드백 -->
-<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-ink-primary text-surface px-4 py-2.5 rounded-full shadow-lg font-label-md text-label-md opacity-0 pointer-events-none transition-all duration-300" id="toast">
-    따뜻하게 반영되었어요
-  </div>
-</div>
+</main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="daily-home" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="routines-and-workouts" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="weekly-review" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
 <script>
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    if (!toast) return;
-    toast.innerText = msg;
-    toast.classList.remove('opacity-0', 'pointer-events-none');
-    toast.classList.add('opacity-100');
-    setTimeout(() => {
-      toast.classList.remove('opacity-100');
-      toast.classList.add('opacity-0', 'pointer-events-none');
-    }, 2200);
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
   }
-
-  function openBusySheet() {
-    const sheet = document.getElementById('busy-sheet');
-    if (!sheet) return;
-    sheet.classList.remove('pointer-events-none', 'opacity-0');
-    sheet.classList.add('opacity-100');
-    const child = sheet.firstElementChild;
-    if (child) {
-      child.classList.remove('translate-y-full');
-      child.classList.add('translate-y-0');
-    }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
   }
-
-  function closeBusySheet() {
-    const sheet = document.getElementById('busy-sheet');
-    if (!sheet) return;
-    const child = sheet.firstElementChild;
-    if (child) {
-      child.classList.remove('translate-y-0');
-      child.classList.add('translate-y-full');
-    }
-    setTimeout(() => {
-      sheet.classList.add('pointer-events-none', 'opacity-0');
-      sheet.classList.remove('opacity-100');
-    }, 250);
-  }
-
-  function applyBusyMode() {
-    closeBusySheet();
-    showToast('이번 주는 부담 없이 회복 중심으로 함께할게요.');
-  }
-
-  function openMealSheet() {
-    const sheet = document.getElementById('meal-sheet');
-    if (!sheet) return;
-    sheet.classList.remove('pointer-events-none', 'opacity-0');
-    sheet.classList.add('opacity-100');
-    const child = sheet.firstElementChild;
-    if (child) {
-      child.classList.remove('translate-y-full');
-      child.classList.add('translate-y-0');
-    }
-  }
-
-  function closeMealSheet() {
-    const sheet = document.getElementById('meal-sheet');
-    if (!sheet) return;
-    const child = sheet.firstElementChild;
-    if (child) {
-      child.classList.remove('translate-y-0');
-      child.classList.add('translate-y-full');
-    }
-    setTimeout(() => {
-      sheet.classList.add('pointer-events-none', 'opacity-0');
-      sheet.classList.remove('opacity-100');
-    }, 250);
-  }
-
-  function selectMeal(btn, text) {
-    document.querySelectorAll('.meal-chip').forEach(c => {
-      c.classList.remove('bg-ink-primary', 'text-surface');
-      c.classList.add('bg-surface-container', 'text-ink-secondary');
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
     });
-    btn.classList.remove('bg-surface-container', 'text-ink-secondary');
-    btn.classList.add('bg-ink-primary', 'text-surface');
-    const inp = document.getElementById('meal-input');
-    if (inp) inp.value = text;
+    return ok;
   }
-
-  function saveMeal() {
-    closeMealSheet();
-    showToast('저녁 식사가 편안히 기록되었습니다.');
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
   }
-
-  function toggleStartMock() {
-    showToast('5분 루틴을 준비합니다. 편안한 자세로 호흡해보세요.');
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
   }
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="daily-home" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="routines-and-workouts" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="weekly-review" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav></body></html>
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

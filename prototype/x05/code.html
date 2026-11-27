@@ -7,7 +7,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-</head><body class="bg-canvas text-ink-primary font-body-md antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-14 px-margin flex items-center justify-between max-w-[480px] mx-auto"><button aria-label="뒤로 가기" class="inline-flex items-center gap-1 min-w-[44px] min-h-[44px] py-1 text-ink-secondary hover:text-ink-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span class="font-label-md text-label-md text-ink-secondary">오늘</span></button><h1 class="font-title-md text-title-md text-ink-primary truncate tracking-tight">다시 시작하기</h1><div class="flex items-center justify-end min-w-[44px] min-h-[44px]"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-14 pb-safe bg-canvas flex-grow"><div class="flex flex-col w-full pb-8">
+</head><body class="bg-canvas text-ink-primary font-body-md antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe"><div class="h-14 px-margin flex items-center justify-between max-w-[480px] mx-auto"><button aria-label="뒤로 가기" class="inline-flex items-center gap-1 min-w-[44px] min-h-[44px] py-1 text-ink-secondary hover:text-ink-primary transition-colors" data-goto="s01" type="button"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span class="font-label-md text-label-md text-ink-secondary">오늘</span></button><h1 class="font-title-md text-title-md text-ink-primary truncate tracking-tight">다시 시작하기</h1><div class="flex items-center justify-end min-w-[44px] min-h-[44px]"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-14 pb-safe bg-canvas flex-grow"><div class="flex flex-col w-full pb-8">
 <!-- Profile Summary Card -->
 <section class="mt-4 mb-6">
 <div class="bg-surface rounded-xl p-5 shadow-sm relative overflow-hidden">
@@ -28,7 +28,7 @@
             </p>
 </div>
 </div>
-<button aria-label="프로필 사진 및 닉네임 수정" class="w-9 h-9 rounded-full bg-surface-subtle hover:bg-surface-variant flex items-center justify-center text-ink-secondary transition-colors" type="button">
+<button aria-label="프로필 사진 및 닉네임 수정" data-action="toast" data-msg="사진과 이름 바꾸기는 준비 중이에요" class="w-12 h-12 rounded-full bg-surface-subtle hover:bg-surface-variant flex items-center justify-center text-ink-secondary transition-colors" type="button">
 <span class="material-symbols-outlined text-[18px]">edit</span>
 </button>
 </div>
@@ -72,7 +72,7 @@
 <p class="font-body-sm text-body-sm text-ink-secondary mt-0.5">퇴근 직후 통증 완화 스트레칭 우선 편성</p>
 </div>
 </div>
-<span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span>
+<button aria-label="이 목표를 한 칸 위로" class="goal-move w-12 h-12 -mr-2 rounded-full flex items-center justify-center hover:bg-surface-subtle transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span></button>
 </div>
 <!-- 2nd Priority -->
 <div class="bg-surface rounded-xl p-4 flex items-center justify-between shadow-sm">
@@ -83,7 +83,7 @@
 <p class="font-body-sm text-body-sm text-ink-caption mt-0.5">지치지 않는 오후를 위한 가벼운 코어 자극</p>
 </div>
 </div>
-<span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span>
+<button aria-label="이 목표를 한 칸 위로" class="goal-move w-12 h-12 -mr-2 rounded-full flex items-center justify-center hover:bg-surface-subtle transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span></button>
 </div>
 <!-- 3rd Priority -->
 <div class="bg-surface rounded-xl p-4 flex items-center justify-between shadow-sm">
@@ -94,7 +94,7 @@
 <p class="font-body-sm text-body-sm text-ink-caption mt-0.5">무리한 몰아치기 대신 가볍게 자주 챙기기</p>
 </div>
 </div>
-<span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span>
+<button aria-label="이 목표를 한 칸 위로" class="goal-move w-12 h-12 -mr-2 rounded-full flex items-center justify-center hover:bg-surface-subtle transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-ink-caption text-[20px]">drag_indicator</span></button>
 </div>
 </div>
 <div class="flex items-center gap-1.5 mt-2 px-1">
@@ -114,7 +114,7 @@
 <div class="bg-surface rounded-xl p-4 shadow-sm">
 <div class="grid grid-cols-2 gap-2.5">
 <!-- Selected 1: Neck & Shoulder -->
-<button class="pain-chip active w-full p-3 rounded-lg text-left bg-surface-container-highest transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
+<button aria-pressed="true" class="pain-chip active w-full p-3 rounded-lg text-left bg-surface-container-highest transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
 <div>
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-primary-container"></span>
@@ -125,7 +125,7 @@
 <span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </button>
 <!-- Selected 2: Lower Back & Pelvis -->
-<button class="pain-chip active w-full p-3 rounded-lg text-left bg-surface-container-highest transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
+<button aria-pressed="true" class="pain-chip active w-full p-3 rounded-lg text-left bg-surface-container-highest transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
 <div>
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-primary-container"></span>
@@ -136,7 +136,7 @@
 <span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </button>
 <!-- Unselected: Wrists & Elbows -->
-<button class="pain-chip w-full p-3 rounded-lg text-left bg-surface-container-low hover:bg-surface-variant transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
+<button aria-pressed="false" class="pain-chip w-full p-3 rounded-lg text-left bg-surface-container-low hover:bg-surface-variant transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
 <div>
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
@@ -147,7 +147,7 @@
 <span class="material-symbols-outlined text-outline-variant text-[20px]">radio_button_unchecked</span>
 </button>
 <!-- Unselected: Knees & Ankles -->
-<button class="pain-chip w-full p-3 rounded-lg text-left bg-surface-container-low hover:bg-surface-variant transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
+<button aria-pressed="false" class="pain-chip w-full p-3 rounded-lg text-left bg-surface-container-low hover:bg-surface-variant transition-all flex items-start justify-between" onclick="toggleChip(this)" type="button">
 <div>
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
@@ -176,13 +176,13 @@
 <div class="bg-surface rounded-xl p-4 shadow-sm">
 <!-- Segmented Pill Selector -->
 <div class="grid grid-cols-3 gap-2 p-1 bg-surface-subtle rounded-xl" id="frequencyGroup">
-<button class="py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all" onclick="selectFrequency(this)" type="button">
+<button class="min-h-[44px] py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all" onclick="selectFrequency(this)" type="button">
           주 2회
         </button>
-<button class="py-2.5 px-3 rounded-lg text-center font-label-md text-label-md bg-ink-primary text-surface font-semibold shadow-sm transition-all" onclick="selectFrequency(this)" type="button">
+<button class="min-h-[44px] py-2.5 px-3 rounded-lg text-center font-label-md text-label-md bg-ink-primary text-surface font-semibold shadow-sm transition-all" onclick="selectFrequency(this)" type="button">
           주 3회 <span class="text-[11px] opacity-80">(추천)</span>
 </button>
-<button class="py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all" onclick="selectFrequency(this)" type="button">
+<button class="min-h-[44px] py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all" onclick="selectFrequency(this)" type="button">
           주 4회 이상
         </button>
 </div>
@@ -219,12 +219,16 @@
 </div>
 <div>
 <span class="font-label-sm text-label-sm text-ink-caption">알림 시각</span>
-<p class="font-label-lg text-label-lg text-ink-primary">오후 10:30 <span class="font-body-sm text-body-sm text-ink-secondary">(퇴근 후 휴식 시간)</span></p>
+<p class="font-label-lg text-label-lg text-ink-primary"><span id="reminderTimeText">오후 10:30</span> <span class="font-body-sm text-body-sm text-ink-secondary">(퇴근 후 휴식 시간)</span></p>
 </div>
 </div>
-<button class="px-3 py-1.5 rounded-full bg-surface-subtle text-ink-primary font-label-md text-label-md hover:bg-surface-variant transition-colors" type="button">
+<button aria-controls="reminderTimeRow" aria-expanded="false" class="min-h-[44px] px-4 rounded-full bg-surface-subtle text-ink-primary font-label-md text-label-md hover:bg-surface-variant transition-colors" data-action="disclose" data-target="#reminderTimeRow" type="button">
           변경
         </button>
+</div>
+<div class="flex items-center justify-between gap-3 bg-surface-subtle rounded-lg px-3 py-2" hidden="" id="reminderTimeRow">
+<label class="font-label-md text-label-md text-ink-secondary" for="reminderTimeInput">알림 시각 고르기</label>
+<input class="min-h-[44px] bg-surface rounded-lg px-3 font-label-lg text-ink-primary focus:outline-none" id="reminderTimeInput" step="600" type="time" value="22:30"/>
 </div>
 <!-- Preview Tone Card -->
 <div class="bg-canvas rounded-lg p-3 flex items-start gap-2.5">
@@ -245,20 +249,27 @@
 </div>
 <div class="bg-surface rounded-xl overflow-hidden shadow-sm">
 <div class="divide-y divide-hairline">
-<button class="w-full px-4 py-3.5 text-left flex items-center justify-between hover:bg-surface-bright transition-colors" type="button">
+<button class="w-full px-4 py-3.5 text-left flex items-center justify-between hover:bg-surface-bright transition-colors" data-action="toast" data-msg="기록 파일을 준비하고 있어요" type="button">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-ink-secondary text-[20px]">file_download</span>
 <span class="font-body-md text-body-md text-ink-primary">내 운동 및 컨디션 기록 내보내기</span>
 </div>
 <span class="material-symbols-outlined text-ink-caption text-[18px]">chevron_right</span>
 </button>
-<button class="w-full px-4 py-3.5 text-left flex items-center justify-between hover:bg-surface-bright transition-colors" type="button">
+<button aria-controls="resetConfirm" aria-expanded="false" class="w-full px-4 py-3.5 text-left flex items-center justify-between hover:bg-surface-bright transition-colors" data-action="disclose" data-target="#resetConfirm" type="button">
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-ink-secondary text-[20px]">restart_alt</span>
 <span class="font-body-md text-body-md text-ink-primary">컨디션 평가 데이터 초기화</span>
 </div>
 <span class="material-symbols-outlined text-ink-caption text-[18px]">chevron_right</span>
 </button>
+<div class="px-4 py-3.5 bg-surface-bright flex flex-col gap-3" hidden="" id="resetConfirm">
+<p class="font-body-sm text-body-sm text-ink-secondary">지금까지 남긴 컨디션 평가가 지워져요. 되돌릴 수 없어요.</p>
+<div class="flex gap-2">
+<button class="flex-1 h-12 rounded-full bg-surface-subtle text-ink-primary font-label-md hover:bg-surface-variant transition-colors" data-action="dismiss" data-target="#resetConfirm" type="button">그만두기</button>
+<button class="flex-1 h-12 rounded-full bg-ink-primary text-surface font-label-md" data-action="dismiss" data-msg="컨디션 평가 기록을 지웠어요" data-target="#resetConfirm" type="button">지우기</button>
+</div>
+</div>
 <div class="px-4 py-3.5 flex items-center justify-between bg-surface">
 <span class="font-body-sm text-body-sm text-ink-caption">현재 앱 버전</span>
 <span class="font-label-sm text-label-sm text-ink-secondary">v1.2.0 (최신 빌드)</span>
@@ -269,7 +280,7 @@
 <!-- Sticky Bottom Save Area -->
 <div class="sticky bottom-4 z-40 w-full mt-2">
 <div class="bg-surface/95 backdrop-blur-md rounded-2xl p-3 shadow-md">
-<button class="w-full min-h-[48px] h-12 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm" id="saveButton" onclick="handleSaveProfile()" type="button">
+<button class="w-full min-h-[48px] h-12 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm" id="saveButton" data-goto="s01" data-msg="설정을 저장했어요" type="button">
 <span class="material-symbols-outlined text-[18px]">check</span>
 <span>설정 저장하기</span>
 </button>
@@ -287,6 +298,7 @@
     const label = button.querySelector('.font-label-lg');
 
     if (isSelected) {
+      button.setAttribute('aria-pressed', 'false');
       button.classList.remove('active', 'bg-surface-container-highest');
       button.classList.add('bg-surface-container-low');
       indicatorIcon.textContent = 'radio_button_unchecked';
@@ -298,6 +310,7 @@
       label.classList.remove('text-ink-primary');
       label.classList.add('text-ink-secondary');
     } else {
+      button.setAttribute('aria-pressed', 'true');
       button.classList.add('active', 'bg-surface-container-highest');
       button.classList.remove('bg-surface-container-low');
       indicatorIcon.textContent = 'check_circle';
@@ -316,10 +329,11 @@
     const buttons = container.querySelectorAll('button');
     
     buttons.forEach(btn => {
-      btn.className = 'py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all';
+      btn.className = 'min-h-[44px] py-2.5 px-3 rounded-lg text-center font-label-md text-label-md text-ink-secondary hover:text-ink-primary transition-all';
     });
     
-    selectedBtn.className = 'py-2.5 px-3 rounded-lg text-center font-label-md text-label-md bg-ink-primary text-surface font-semibold shadow-sm transition-all';
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', btn === selectedBtn ? 'true' : 'false'));
+    selectedBtn.className = 'min-h-[44px] py-2.5 px-3 rounded-lg text-center font-label-md text-label-md bg-ink-primary text-surface font-semibold shadow-sm transition-all';
   }
 
   function toggleSwitch(toggle) {
@@ -328,12 +342,14 @@
 
     if (isChecked) {
       toggle.setAttribute('aria-checked', 'false');
+      if (window.pkToast) window.pkToast('루틴 알림을 껐어요');
       toggle.classList.remove('bg-ink-primary');
       toggle.classList.add('bg-surface-container-highest');
       thumb.classList.remove('translate-x-5');
       thumb.classList.add('translate-x-0');
     } else {
       toggle.setAttribute('aria-checked', 'true');
+      if (window.pkToast) window.pkToast('루틴 알림을 켰어요');
       toggle.classList.add('bg-ink-primary');
       toggle.classList.remove('bg-surface-container-highest');
       thumb.classList.add('translate-x-5');
@@ -341,29 +357,172 @@
     }
   }
 
-  function handleSaveProfile() {
-    const btn = document.getElementById('saveButton');
-    const hint = document.getElementById('saveHint');
-    const originalContent = btn.innerHTML;
+  // 내 목표 순서: 손잡이를 누르면 한 칸 위로
+  (function () {
+    const list = document.getElementById('goalsList');
+    function renumber() {
+      list.querySelectorAll(':scope > div').forEach((card, i) => {
+        const badge = card.querySelector('span.w-6.h-6');
+        if (!badge) return;
+        badge.textContent = String(i + 1);
+        badge.className = i === 0
+          ? 'w-6 h-6 rounded-full bg-ink-primary text-surface font-label-md text-label-md flex items-center justify-center font-bold'
+          : 'w-6 h-6 rounded-full bg-surface-subtle text-ink-secondary font-label-md text-label-md flex items-center justify-center font-medium';
+      });
+    }
+    list.querySelectorAll('.goal-move').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('#goalsList > div');
+        const prev = card.previousElementSibling;
+        if (!prev) { if (window.pkToast) window.pkToast('이미 가장 먼저 챙기는 목표예요'); return; }
+        list.insertBefore(card, prev);
+        renumber();
+        if (window.pkToast) window.pkToast('목표 순서를 바꿨어요');
+      });
+    });
+  })();
 
-    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>반영하는 중...</span>`;
-    btn.disabled = true;
+  // 알림 시각
+  (function () {
+    const input = document.getElementById('reminderTimeInput');
+    const text = document.getElementById('reminderTimeText');
+    input.addEventListener('change', () => {
+      if (!input.value) return;
+      let [h, m] = input.value.split(':').map(Number);
+      const ampm = h < 12 ? '오전' : '오후';
+      h = h % 12 || 12;
+      text.textContent = ampm + ' ' + h + ':' + String(m).padStart(2, '0');
+      if (window.pkToast) window.pkToast('알림 시각을 바꿨어요');
+    });
+  })();
 
-    setTimeout(() => {
-      btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">done_all</span><span>맞춤 설정 완료</span>`;
-      btn.classList.remove('bg-primary-container');
-      btn.classList.add('bg-forest');
-      hint.textContent = '오늘 밤 서연 님의 맞춤 복귀 루틴이 새롭게 조율되었습니다.';
-      hint.classList.add('text-forest', 'font-medium');
-
-      setTimeout(() => {
-        btn.innerHTML = originalContent;
-        btn.classList.remove('bg-forest');
-        btn.classList.add('bg-primary-container');
-        btn.disabled = false;
-        hint.classList.remove('text-forest', 'font-medium');
-        hint.textContent = '변경한 설정은 오늘 밤 추천 루틴부터 즉시 반영됩니다.';
-      }, 2500);
-    }, 600);
+</script></main><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
   }
-</script></main></body></html>
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

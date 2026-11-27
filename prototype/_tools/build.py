@@ -21,7 +21,7 @@ SCREENS = [
  ("x05","X05","내 정보","opt","목표와 통증 부위를 내 생활에 맞게 고칩니다.","목표·통증 부위를 바꾼 횟수 (월)"),
 ]
 INJECT = """<style>html{scrollbar-width:none}::-webkit-scrollbar{display:none}</style>
-<script>document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();setTimeout(function(){parent.postMessage({type:'proto-goto',id:g.getAttribute('data-goto')},'*');},Number(g.getAttribute('data-goto-delay')||0));return;}var a=e.target.closest('[data-path]');if(a){e.preventDefault();e.stopPropagation();parent.postMessage({type:'proto-goto',path:a.getAttribute('data-path')},'*');return;}var h=e.target.closest('a[href="#"]');if(h)e.preventDefault();},true);</script>
+<script>document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();var ev=new CustomEvent('proto-before-goto',{bubbles:true,cancelable:true});if(!g.dispatchEvent(ev))return;var d=g.getAttribute('data-goto-delay');d=d!=null?Number(d):(g.getAttribute('data-msg')?650:0);setTimeout(function(){parent.postMessage({type:'proto-goto',id:g.getAttribute('data-goto')},'*');},d);return;}var a=e.target.closest('[data-path]');if(a){e.preventDefault();e.stopPropagation();parent.postMessage({type:'proto-goto',path:a.getAttribute('data-path')},'*');return;}var h=e.target.closest('a[href="#"]');if(h)e.preventDefault();},true);</script>
 """
 data = []
 for sid, code, name, grp, purpose, metric in SCREENS:

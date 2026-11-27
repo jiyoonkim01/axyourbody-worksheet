@@ -7,15 +7,15 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-</head><body class="bg-canvas font-body-md text-ink-primary flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><button aria-label="뒤로 가기" class="min-w-[44px] min-h-[44px] -ml-2 flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span class="font-label-md text-label-md">이번 주</span></button><h1 class="font-title-md text-title-md text-ink-primary text-center truncate select-none">Daily View</h1><div class="flex items-center gap-space-xs -mr-2"><button aria-label="날짜 선택" class="w-11 h-11 flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors"><span class="material-symbols-outlined text-[22px]">calendar_today</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-16 pb-safe bg-canvas"><div class="flex flex-col w-full pb-10">
+</head><body class="bg-canvas font-body-md text-ink-primary flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><button aria-label="뒤로 가기" class="min-w-[44px] min-h-[44px] -ml-2 flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors" data-goto="s03" type="button"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span class="font-label-md text-label-md">이번 주</span></button><h1 class="font-title-md text-title-md text-ink-primary text-center truncate select-none">Daily View</h1><div class="flex items-center gap-space-xs -mr-2"><button aria-label="날짜 선택" data-goto="x02" type="button" class="w-11 h-11 flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors"><span class="material-symbols-outlined text-[22px]">calendar_today</span></button><button type="button" aria-label="내 정보" data-goto="x05" class="w-11 h-11 -mr-1.5 flex items-center justify-center shrink-0 rounded-full"><span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></span></button></div></div></header><main class="flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-16 pb-safe bg-canvas"><div class="flex flex-col w-full pb-10" data-filter-scope="" id="video-search-scope">
 <!-- Search Input Area -->
 <section class="flex flex-col gap-space-sm pt-space-xs mb-space-md">
 <div class="relative w-full">
 <label class="sr-only" for="video-search-input">영상 검색어 입력</label>
 <div class="w-full flex items-center bg-surface rounded-full shadow-sm px-4 h-12 focus-within:shadow-md transition-shadow">
 <span aria-hidden="true" class="material-symbols-outlined text-ink-secondary mr-2 text-[20px] shrink-0">search</span>
-<input class="w-full bg-transparent font-body-md text-ink-primary placeholder:text-ink-caption focus:outline-none truncate" id="video-search-input" placeholder="어디가 뻐근한가요? 부위나 증상 검색" type="text" value="목 어깨 이완 스트레칭"/>
-<button aria-label="입력어 지우기" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-ink-caption hover:text-ink-primary transition-colors shrink-0" type="button">
+<input class="w-full bg-transparent font-body-md text-ink-primary placeholder:text-ink-caption focus:outline-none truncate" id="video-search-input" autocomplete="off" placeholder="어디가 뻐근한가요? 부위나 증상 검색" type="text" value="목 어깨 이완 스트레칭"/>
+<button aria-label="입력어 지우기" id="video-search-clear" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-ink-caption hover:text-ink-primary transition-colors shrink-0" type="button">
 <span class="material-symbols-outlined text-[18px]">cancel</span>
 </button>
 </div>
@@ -23,19 +23,19 @@
 <!-- Quick Recommendation Tags -->
 <div class="flex items-center gap-space-xs overflow-x-auto scroll-smooth py-1 -mx-margin px-margin no-scrollbar">
 <span class="font-label-sm text-ink-caption whitespace-nowrap pl-1 pr-1 shrink-0">추천 검색어</span>
-<button class="px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" type="button">
+<button class="rec-tag px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" data-query="승모근완화" type="button">
         #승모근완화
       </button>
-<button class="px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" type="button">
+<button class="rec-tag px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" data-query="퇴근후5분" type="button">
         #퇴근후5분
       </button>
-<button class="px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" type="button">
+<button class="rec-tag px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" data-query="의자스트레칭" type="button">
         #의자스트레칭
       </button>
-<button class="px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" type="button">
+<button class="rec-tag px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" data-query="거북목교정" type="button">
         #거북목교정
       </button>
-<button class="px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" type="button">
+<button class="rec-tag px-3 py-1.5 rounded-full bg-surface text-ink-secondary font-label-md hover:bg-surface-subtle transition-colors shrink-0" data-query="골반순환" type="button">
         #골반순환
       </button>
 </div>
@@ -43,56 +43,56 @@
 <!-- Multi-dimensional Filter Bar -->
 <section aria-label="영상 다차원 필터" class="flex flex-col gap-space-sm mb-space-lg">
 <!-- Category 1: Target Body Part -->
-<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar">
+<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar" data-group="">
 <span class="font-label-sm text-ink-caption w-10 shrink-0 text-left">부위</span>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="part:all" data-default="" aria-pressed="false" type="button">
         전체
       </button>
-<button class="px-3.5 h-9 rounded-full bg-ink-primary text-on-primary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 shadow-sm" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="part:neck" aria-pressed="true" type="button">
 <span>목·어깨</span>
-<span class="material-symbols-outlined text-[14px]">check</span>
+<span class="pk-check material-symbols-outlined text-[14px]">check</span>
 </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="part:hip" aria-pressed="false" type="button">
         허리·골반
       </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="part:arm" aria-pressed="false" type="button">
         손목·팔
       </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="part:back" aria-pressed="false" type="button">
         등·흉추
       </button>
 </div>
 <!-- Category 2: Duration -->
-<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar">
+<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar" data-group="">
 <span class="font-label-sm text-ink-caption w-10 shrink-0 text-left">시간</span>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="time:all" data-default="" aria-pressed="false" type="button">
         전체
       </button>
-<button class="px-3.5 h-9 rounded-full bg-ink-primary text-on-primary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 shadow-sm" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="time:5" aria-pressed="true" type="button">
 <span>5분</span>
-<span class="material-symbols-outlined text-[14px]">check</span>
+<span class="pk-check material-symbols-outlined text-[14px]">check</span>
 </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="time:10" aria-pressed="false" type="button">
         10분
       </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="select" data-filter="time:20" aria-pressed="false" type="button">
         20분
       </button>
 </div>
 <!-- Category 3: Kind & Situation -->
-<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar">
+<div class="flex items-center gap-space-xs overflow-x-auto py-0.5 -mx-margin px-margin no-scrollbar" data-group="">
 <span class="font-label-sm text-ink-caption w-10 shrink-0 text-left">종류</span>
-<button class="px-3.5 h-9 rounded-full bg-ink-primary text-on-primary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 shadow-sm" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 flex items-center gap-1 hover:bg-surface-subtle transition-colors" data-action="multi" data-filter="kind:stretch" aria-pressed="true" type="button">
 <span>스트레칭</span>
-<span class="material-symbols-outlined text-[14px]">check</span>
+<span class="pk-check material-symbols-outlined text-[14px]">check</span>
 </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="multi" data-filter="kind:core" aria-pressed="false" type="button">
         가벼운 코어
       </button>
-<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-subtle transition-colors" data-action="multi" data-filter="kind:breath" aria-pressed="false" type="button">
         호흡·이완
       </button>
-<button class="px-3.5 h-9 rounded-full bg-surface-subtle text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-variant transition-colors flex items-center gap-1" type="button">
+<button class="px-3.5 h-9 rounded-full bg-surface-subtle text-ink-secondary font-label-md whitespace-nowrap shrink-0 hover:bg-surface-variant transition-colors flex items-center gap-1" data-action="multi" data-filter="chair:yes" aria-pressed="false" type="button">
 <span class="material-symbols-outlined text-[15px]">chair</span>
 <span>의자 위 가능</span>
 </button>
@@ -103,9 +103,9 @@
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-1.5">
 <span class="font-title-md text-title-md text-ink-primary">검색 결과</span>
-<span class="font-title-md text-title-md text-primary font-semibold">14</span>
+<span class="font-title-md text-title-md text-primary font-semibold" data-count="" aria-live="polite">14</span>
 </div>
-<button class="font-label-md text-ink-secondary hover:text-ink-primary flex items-center gap-0.5 transition-colors" type="button">
+<button class="font-label-md text-ink-secondary hover:text-ink-primary flex items-center gap-0.5 transition-colors min-h-[44px]" data-action="reset" type="button">
 <span class="material-symbols-outlined text-[16px]">restart_alt</span>
 <span>필터 초기화</span>
 </button>
@@ -121,7 +121,7 @@
 <!-- Video Search Results List -->
 <section aria-label="검색된 영상 목록" class="flex flex-col gap-space-md">
 <!-- Card 1 (Top Recommended & Match) -->
-<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col" data-tags="part:neck time:5 kind:stretch" data-keywords="목 어깨 승모근 승모근완화 퇴근후5분 거북목 이완 스트레칭">
 <div class="relative w-full aspect-[16/9] bg-surface-subtle overflow-hidden group">
 <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Calm natural light studio interior, a Korean professional woman in comfortable sage-toned loungewear gently performing neck retraction and upper trapezius posture stretch, serene warm editorial atmosphere, soft analog film tone, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCkBeeTcItDszMYAJYJB1tkxd8H962tvtDizzYEpaASKCrjHYblsIIydkNqxMF4mjHlion67G6h0LW1clxIH2hpQf1uERWe0LLH65ZnHTgTYa54P30rJ7qYQuECwMrUGIrV9a5UaUGvtyxgYTPI4hPL9nj9fWEFjIca9QtTxOxqIUBrRP3MDeRIKfh6c7BGc1oMqZMa7gUcHYp4Wr4SqKk7pc2xOZAd8YvPzuO1Zw0"/>
 <div class="absolute inset-0 bg-gradient-to-t from-ink-primary/60 via-transparent to-black/10"></div>
@@ -139,7 +139,7 @@
 <span>04:50</span>
 </div>
 <!-- Center Play Overlay Button -->
-<button aria-label="영상 미리보기 및 시작" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-on-primary/90 text-primary-container flex items-center justify-center shadow-lg transition-transform active:scale-95" type="button">
+<button aria-label="영상 미리보기 및 시작" data-goto="s05_1" class="absolute inset-0 m-auto w-12 h-12 rounded-full bg-on-primary/90 text-primary-container flex items-center justify-center shadow-lg transition-transform active:scale-95" type="button">
 <span class="material-symbols-outlined text-[28px] ml-0.5" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
 </button>
 </div>
@@ -160,11 +160,11 @@
         </p>
 <!-- Action Area -->
 <div class="pt-2 flex items-center justify-between gap-3">
-<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[44px]" type="button">
-<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[48px] px-1" data-action="toggle" data-keep-style="" aria-pressed="false" data-msg-on="담아 두었어요" data-msg-off="담아두기를 풀었어요" type="button">
+<span class="bm-icon material-symbols-outlined text-[18px]">bookmark_border</span>
 <span>담아두기</span>
 </button>
-<button class="flex-1 max-w-[200px] h-12 rounded-full bg-primary-container text-on-primary-container font-label-lg flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform" type="button">
+<button data-goto="s05_1" class="flex-1 max-w-[200px] h-12 rounded-full bg-primary-container text-on-primary-container font-label-lg flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform" type="button">
 <span>바로 따라하기</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
@@ -172,7 +172,7 @@
 </div>
 </article>
 <!-- Card 2: Chair / Desk Stretch -->
-<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col" data-tags="part:neck part:back time:5 kind:stretch chair:yes" data-keywords="목 어깨 흉추 등 의자스트레칭 승모근완화 퇴근후5분 이완 스트레칭">
 <div class="relative w-full aspect-[16/9] bg-surface-subtle overflow-hidden group">
 <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Editorial lifestyle photography of an office setting, a designer sitting on an ergonomic mesh chair by a clean wooden desk, gently rotating shoulders and opening thoracic chest area, soft warm afternoon sunlight, minimalist beige aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPmOSHqW6dIamE9XAK1YdxtpT7burYcLsjayfTUTy2-ulqtCkUuyryENQMQaDU6LLx52BlO5zkb7vlSYqMDXIEBAmF2d6VsBSdFVbKSFw8gINCETh6VeKgQOZSjt1cBTknqJp-6FfrXNRh4dIZMCWp4T72ZYgXVv813cFaOE_WK7NHRa2hVYUl86haFOobrA3hKFgZFZDZ7e8A0CSMd5q72Ku_uY4J8VXht7_45XYP"/>
 <div class="absolute inset-0 bg-gradient-to-t from-ink-primary/60 via-transparent to-black/10"></div>
@@ -200,11 +200,11 @@
           일하다 중간에 소리 없이 따라 할 수 있는 조용한 동작 4가지
         </p>
 <div class="pt-2 flex items-center justify-between gap-3">
-<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[44px]" type="button">
-<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[48px] px-1" data-action="toggle" data-keep-style="" aria-pressed="false" data-msg-on="담아 두었어요" data-msg-off="담아두기를 풀었어요" type="button">
+<span class="bm-icon material-symbols-outlined text-[18px]">bookmark_border</span>
 <span>담아두기</span>
 </button>
-<button class="h-11 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
+<button data-goto="s05_1" class="h-12 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
 <span>영상 보기</span>
 <span class="material-symbols-outlined text-[16px]">play_arrow</span>
 </button>
@@ -212,7 +212,7 @@
 </div>
 </article>
 <!-- Card 3: Towel / Prop stretch -->
-<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col" data-tags="part:neck time:5 kind:stretch" data-keywords="목 어깨 경추 거북목 거북목교정 이완 스트레칭">
 <div class="relative w-full aspect-[16/9] bg-surface-subtle overflow-hidden group">
 <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Warm serene bedroom scene, young woman gently resting back of neck on a rolled organic cotton towel for cervical spine alignment, eyes closed relaxed peaceful expression, gentle earth tones and linen texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUyoUpE7jE3rOl3yQJYAsFgoyBF7dJ1eAgoNTnH-IOzqsruHBgjhPtScH_oMj8kL1VXGdKUnp0-BVdHfXxjSI3t4iubo6mClb30ZlMsvytHOs8RjWwuE8eq9WQfdfFBV5Amlh5f-tjhop7jWk8onL8dnYe2YHLr-ZGNOdbpkHaIQCumXHPHcFHlMi8Lhq2R6xzx9DsJ8NoWy1ZgX3DMrOIoB2s59ZueZO_pG5p0EaH"/>
 <div class="absolute inset-0 bg-gradient-to-t from-ink-primary/60 via-transparent to-black/10"></div>
@@ -239,11 +239,11 @@
           모니터 오래 본 날 후두하근과 어깨선의 깊은 긴장을 천천히 풀어줍니다.
         </p>
 <div class="pt-2 flex items-center justify-between gap-3">
-<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[44px]" type="button">
-<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[48px] px-1" data-action="toggle" data-keep-style="" aria-pressed="false" data-msg-on="담아 두었어요" data-msg-off="담아두기를 풀었어요" type="button">
+<span class="bm-icon material-symbols-outlined text-[18px]">bookmark_border</span>
 <span>담아두기</span>
 </button>
-<button class="h-11 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
+<button data-goto="s05_1" class="h-12 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
 <span>영상 보기</span>
 <span class="material-symbols-outlined text-[16px]">play_arrow</span>
 </button>
@@ -251,7 +251,7 @@
 </div>
 </article>
 <!-- Card 4: Alternative Core/Hip Release Routine -->
-<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<article class="w-full bg-surface rounded-2xl shadow-sm overflow-hidden flex flex-col" data-tags="part:hip time:10 kind:breath" data-keywords="허리 골반 골반순환 요추 이완 호흡">
 <div class="relative w-full aspect-[16/9] bg-surface-subtle overflow-hidden group">
 <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Editorial warm fitness photography, peaceful home setting with warm wooden floors, a woman lying on a yoga mat hugging one knee toward chest for lower back lumbar release, calm breathing posture, soft warm daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG1g4Da450Vil__x11R9_kmt3yIAEE7puSyILpskfGtTcHHKLVtKniT9vtIHmuxUYl8z-BJZsQdnCcrzosFamjl9EBoZJ9JTjBFJDGmAWWMu1x209cmB8LqajNVQ1x2_jnA6Bdst5oY5a0v4nb8_Vt_8ivuyz6VMuXaiQpzqTAopQrfWip0rtDCZS4WVFpnXP-CyEgw5guzvU3Kgsh4TZCM-PqqdjjX8T32ZqwUAD1"/>
 <div class="absolute inset-0 bg-gradient-to-t from-ink-primary/60 via-transparent to-black/10"></div>
@@ -278,17 +278,21 @@
           하루 종일 앉아 굳어진 골반 주변 근육을 호흡과 함께 부드럽게 이완합니다.
         </p>
 <div class="pt-2 flex items-center justify-between gap-3">
-<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[44px]" type="button">
-<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+<button class="text-ink-caption hover:text-ink-secondary font-label-md flex items-center gap-1 min-h-[48px] px-1" data-action="toggle" data-keep-style="" aria-pressed="false" data-msg-on="담아 두었어요" data-msg-off="담아두기를 풀었어요" type="button">
+<span class="bm-icon material-symbols-outlined text-[18px]">bookmark_border</span>
 <span>담아두기</span>
 </button>
-<button class="h-11 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
+<button data-goto="s05_1" class="h-12 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-md flex items-center justify-center gap-1 transition-colors" type="button">
 <span>영상 보기</span>
 <span class="material-symbols-outlined text-[16px]">play_arrow</span>
 </button>
 </div>
 </div>
 </article>
+<div class="w-full bg-surface rounded-2xl p-space-md flex flex-col items-center text-center gap-3 shadow-sm" data-empty="" hidden="">
+<p class="font-body-md text-ink-secondary">맞는 영상이 없어요. 조건을 하나 줄여 보세요</p>
+<button class="h-12 px-5 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-lg flex items-center gap-1" data-action="reset" type="button"><span class="material-symbols-outlined text-[18px]">restart_alt</span><span>필터 초기화</span></button>
+</div>
 </section>
 <!-- Empty State / Helpful Guidance Tile -->
 <section class="mt-space-lg w-full bg-surface rounded-2xl p-space-md flex flex-col items-center text-center shadow-sm">
@@ -301,7 +305,7 @@
 <p class="font-body-sm text-ink-secondary max-w-[280px] mb-4">
       고민할 필요 없이 오늘 몸 상태에 맞춰 준비된 5분 루틴을 바로 시작할 수 있어요.
     </p>
-<button class="w-full h-12 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-lg flex items-center justify-center gap-1 transition-colors active:scale-98" type="button">
+<button class="w-full h-12 rounded-full bg-surface-subtle hover:bg-surface-variant text-ink-primary font-label-lg flex items-center justify-center gap-1 transition-colors active:scale-98" data-goto="s04" type="button">
 <span>내 맞춤 5분 루틴 보러가기</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
@@ -318,4 +322,177 @@
       }
     });
   });
-</script></main></body></html>
+</script>
+<style>[aria-pressed="false"] > .pk-check{display:none}</style>
+<script>
+  // 영상 검색: 검색어(낱말 하나라도 맞으면 보임) + 추천 검색어 + 필터 칩
+  (function(){
+    var scope=document.getElementById('video-search-scope');
+    var input=document.getElementById('video-search-input');
+    var clearBtn=document.getElementById('video-search-clear');
+    function refine(){
+      if(!window.pkFilter) return;
+      window.pkFilter(input);
+      var words=input.value.replace(/#/g,' ').split(/[\s·,]+/).filter(Boolean);
+      var n=0;
+      scope.querySelectorAll('[data-tags]').forEach(function(card){
+        if(!card.hidden&&words.length){
+          var hay=card.textContent+' '+(card.getAttribute('data-keywords')||'');
+          card.hidden=!words.some(function(w){return hay.indexOf(w)>=0;});
+        }
+        if(!card.hidden) n++;
+      });
+      scope.querySelectorAll('[data-count]').forEach(function(c){c.textContent=n;});
+      scope.querySelectorAll('[data-empty]').forEach(function(e){e.hidden=n>0;});
+    }
+    input.addEventListener('input',function(){refine();});
+    input.addEventListener('keydown',function(e){if(e.key==='Enter'){refine();input.blur();}});
+    clearBtn.addEventListener('click',function(){input.value='';refine();input.focus();});
+    document.querySelectorAll('.rec-tag').forEach(function(b){
+      b.addEventListener('click',function(){
+        // 추천 검색어는 칩 조건을 모두 풀고 검색어로만 찾음
+        scope.querySelectorAll('[data-action="select"],[data-action="multi"]').forEach(function(c){c.setAttribute('aria-pressed',c.hasAttribute('data-default')?'true':'false');});
+        input.value=b.getAttribute('data-query');refine();
+      });
+    });
+    // 칩, 초기화 뒤에 검색어 조건을 다시 얹음 (공통 도구 처리 뒤에 실행되도록 window에서 받음)
+    window.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('[data-action]');
+      if(!a||!scope.contains(a)) return;
+      var act=a.getAttribute('data-action');
+      if(act==='reset'){input.value='';refine();}
+      else if(act==='select'||act==='multi'){refine();}
+      else if(act==='toggle'){var ic=a.querySelector('.bm-icon');if(ic)ic.textContent=a.getAttribute('aria-pressed')==='true'?'bookmark':'bookmark_border';}
+    });
+  })();
+</script>
+</main><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
+  }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>

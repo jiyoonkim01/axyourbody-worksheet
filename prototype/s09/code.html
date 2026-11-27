@@ -12,25 +12,25 @@
 <div class="flex flex-col gap-3 mb-5">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-1.5">
-<button aria-label="이전 주" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-ink-primary hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<button aria-label="이전 주" data-action="toast" data-msg="프로토타입에서는 이번 주만 볼 수 있어요" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-ink-primary hover:bg-surface-container-high active:scale-95 transition-all" type="button">
 <span class="material-symbols-outlined text-[18px]">chevron_left</span>
 </button>
 <span class="font-headline-md text-headline-md text-ink-primary tracking-tight">11월 4주 · 11/23 ~ 11/29</span>
-<button aria-label="다음 주" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-ink-primary hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<button aria-label="다음 주" data-action="toast" data-msg="프로토타입에서는 이번 주만 볼 수 있어요" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-ink-primary hover:bg-surface-container-high active:scale-95 transition-all" type="button">
 <span class="material-symbols-outlined text-[18px]">chevron_right</span>
 </button>
 </div>
-<button class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors" type="button">
+<button aria-label="오늘 하루 보기" data-goto="x02" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors" type="button">
 <span class="material-symbols-outlined text-[20px]">calendar_month</span>
 </button>
 </div>
 <!-- Inner Tab Navigation -->
-<div class="flex items-center gap-6 border-b border-border-hairline pt-1">
-<button class="relative pb-2.5 font-label-lg text-label-lg text-ink-primary font-semibold transition-all" type="button">
+<div class="flex items-center gap-6 border-b border-border-hairline pt-1" role="tablist" data-group="s09-tabs">
+<button role="tab" aria-selected="true" data-action="tab" data-keep-style class="relative pb-2.5 font-label-lg text-label-lg text-ink-primary font-semibold transition-all" type="button">
 <span>운동 일정</span>
 <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-ink-primary rounded-full"></span>
 </button>
-<button class="relative pb-2.5 font-label-lg text-label-lg text-ink-caption font-normal hover:text-ink-secondary transition-all" type="button">
+<button role="tab" aria-selected="false" data-goto="s10" class="relative pb-2.5 font-label-lg text-label-lg text-ink-caption font-normal hover:text-ink-secondary transition-all" type="button">
 <span>몸 변화</span>
 </button>
 </div>
@@ -73,7 +73,7 @@
 <!-- Mon to Sun Strip -->
 <div class="grid grid-cols-7 gap-1.5 bg-surface p-2.5 rounded-xl shadow-sm">
 <!-- Mon (Done) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low">
+<div role="button" tabindex="0" aria-label="11월 23일 월요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">월</span>
 <span class="font-body-sm text-body-sm text-ink-primary font-semibold mt-0.5 mb-1.5">23</span>
 <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-forest">
@@ -82,7 +82,7 @@
 <span class="font-label-sm text-[10px] text-ink-caption mt-1.5">5분</span>
 </div>
 <!-- Tue (Done) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low">
+<div role="button" tabindex="0" aria-label="11월 24일 화요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">화</span>
 <span class="font-body-sm text-body-sm text-ink-primary font-semibold mt-0.5 mb-1.5">24</span>
 <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-forest">
@@ -91,7 +91,7 @@
 <span class="font-label-sm text-[10px] text-ink-caption mt-1.5">5분</span>
 </div>
 <!-- Wed (Today - Highlighted) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-subtle ring-2 ring-primary-container shadow-sm">
+<div role="button" tabindex="0" aria-label="11월 25일 수요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-subtle ring-2 ring-primary-container shadow-sm cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-primary font-bold">수</span>
 <span class="font-body-sm text-body-sm text-ink-primary font-bold mt-0.5 mb-1.5">25</span>
 <div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
@@ -100,7 +100,7 @@
 <span class="font-label-sm text-[10px] text-primary font-semibold mt-1.5">오늘</span>
 </div>
 <!-- Thu (Work Focus / Rest) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low/40">
+<div role="button" tabindex="0" aria-label="11월 26일 목요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low/40 cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">목</span>
 <span class="font-body-sm text-body-sm text-ink-caption mt-0.5 mb-1.5">26</span>
 <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-ink-caption">
@@ -109,7 +109,7 @@
 <span class="font-label-sm text-[10px] text-ink-caption mt-1.5">야근</span>
 </div>
 <!-- Fri (Planned) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low">
+<div role="button" tabindex="0" aria-label="11월 27일 금요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">금</span>
 <span class="font-body-sm text-body-sm text-ink-primary mt-0.5 mb-1.5">27</span>
 <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-ink-secondary">
@@ -118,7 +118,7 @@
 <span class="font-label-sm text-[10px] text-ink-caption mt-1.5">예정</span>
 </div>
 <!-- Sat (Weekend / Flexible) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low/50">
+<div role="button" tabindex="0" aria-label="11월 28일 토요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low/50 cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">토</span>
 <span class="font-body-sm text-body-sm text-ink-caption mt-0.5 mb-1.5">28</span>
 <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-ink-caption">
@@ -127,7 +127,7 @@
 <span class="font-label-sm text-[10px] text-ink-caption mt-1.5">휴식</span>
 </div>
 <!-- Sun (Planned 20m) -->
-<div class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low">
+<div role="button" tabindex="0" aria-label="11월 29일 일요일 하루 보기" data-goto="x02" class="flex flex-col items-center py-2 px-1 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container active:scale-95 transition-all">
 <span class="font-label-sm text-label-sm text-ink-caption">일</span>
 <span class="font-body-sm text-body-sm text-ink-primary mt-0.5 mb-1.5">29</span>
 <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-ink-secondary">
@@ -161,21 +161,31 @@
 <div class="flex items-center gap-2 text-ink-caption font-label-sm text-label-sm mt-0.5">
 <span>기존 10분</span>
 <span>·</span>
-<span class="text-tertiary">월요일 야근으로 이동됨</span>
+<span class="text-tertiary" id="s09-moved-label">월요일 야근으로 이동됨</span>
 </div>
 </div>
 </div>
 </div>
 <!-- Action Pair -->
 <div class="grid grid-cols-2 gap-2 pt-1 border-t border-border-hairline/60">
-<button class="h-10 px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1" type="button">
+<button data-action="disclose" data-target="#s09-move-picker" aria-expanded="false" aria-controls="s09-move-picker" class="h-10 px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1" type="button">
 <span class="material-symbols-outlined text-[16px]">edit_calendar</span>
 <span>다른 날로 옮기기</span>
 </button>
-<button class="h-10 px-3 rounded-full bg-ink-primary text-surface-container-lowest font-label-md text-label-md hover:opacity-90 active:scale-98 transition-all flex items-center justify-center gap-1 shadow-xs" type="button">
+<button data-goto="s05_1" data-msg="5분 루틴을 시작해요" class="h-10 px-3 rounded-full bg-ink-primary text-surface-container-lowest font-label-md text-label-md hover:opacity-90 active:scale-98 transition-all flex items-center justify-center gap-1 shadow-xs" type="button">
 <span class="material-symbols-outlined text-[16px]">bolt</span>
 <span>지금 5분만 하기</span>
 </button>
+</div>
+<div id="s09-move-picker" hidden class="flex flex-col gap-2 pt-1">
+<p class="font-label-sm text-label-sm text-ink-secondary">어느 날로 옮길까요?</p>
+<div class="flex flex-wrap gap-2" id="s09-move-days" data-group="s09-move-days" data-error="옮길 날을 골라 주세요">
+<button type="button" data-action="select" data-day="목" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">목</button>
+<button type="button" data-action="select" data-day="금" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">금</button>
+<button type="button" data-action="select" data-day="토" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">토</button>
+<button type="button" data-action="select" data-day="일" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">일</button>
+</div>
+<button type="button" id="s09-move-confirm" class="h-11 rounded-full bg-ink-primary text-surface-container-lowest font-label-md text-label-md hover:opacity-90 transition-all">이 날로 옮기기</button>
 </div>
 </div>
 </div>
@@ -183,7 +193,7 @@
 <div class="flex flex-col gap-3 mb-6">
 <div class="flex items-center justify-between">
 <h2 class="font-headline-md text-headline-md text-ink-primary">남은 이번 주 계획</h2>
-<button class="font-label-md text-label-md text-ink-secondary hover:text-ink-primary flex items-center gap-0.5" type="button">
+<button data-goto="s02" class="font-label-md text-label-md text-ink-secondary hover:text-ink-primary flex items-center gap-0.5 min-h-[44px]" type="button">
 <span>일정 관리</span>
 <span class="material-symbols-outlined text-[16px]">tune</span>
 </button>
@@ -209,11 +219,11 @@
 </div>
 </div>
 <div class="flex items-center gap-2 pt-1">
-<button class="flex-1 h-11 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all hover:bg-primary" type="button">
+<button data-goto="s05_1" data-msg="오늘 루틴을 시작해요" class="flex-1 h-11 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all hover:bg-primary" type="button">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
 <span>지금 바로 시작</span>
 </button>
-<button class="h-11 px-4 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md hover:text-ink-primary transition-colors" type="button">
+<button data-action="toggle" aria-pressed="false" data-msg-on="오늘 루틴을 내일로 옮겼어요" data-msg-off="오늘 루틴으로 되돌렸어요" class="h-11 px-4 rounded-full bg-surface-container text-ink-secondary font-label-md text-label-md hover:text-ink-primary transition-colors" type="button">
 <span>내일로</span>
 </button>
 </div>
@@ -232,7 +242,7 @@
 <p class="font-body-sm text-body-sm text-ink-secondary mt-0.5">무리한 운동 없이 숨 고르기 및 5분 릴랙스</p>
 </div>
 </div>
-<button class="text-ink-caption hover:text-ink-primary p-1" type="button">
+<button aria-label="목요일 하루 보기" data-goto="x02" class="text-ink-caption hover:text-ink-primary w-11 h-11 flex items-center justify-center rounded-full" type="button">
 <span class="material-symbols-outlined text-[18px]">more_vert</span>
 </button>
 </div>
@@ -251,7 +261,7 @@
 </div>
 </div>
 <div class="flex items-center gap-1.5">
-<button class="px-3 h-8 rounded-full bg-surface-container text-ink-secondary font-label-sm text-label-sm hover:text-ink-primary transition-colors" type="button">
+<button data-action="toggle" aria-pressed="false" data-msg-on="금요일 루틴을 미뤄 두었어요" data-msg-off="금요일 루틴을 다시 넣었어요" class="px-3 h-11 rounded-full bg-surface-container text-ink-secondary font-label-sm text-label-sm hover:text-ink-primary transition-colors" type="button">
           미루기
         </button>
 </div>
@@ -270,9 +280,18 @@
 <h3 class="font-label-lg text-label-lg text-ink-primary">주말 리듬 복귀 체력 루틴</h3>
 </div>
 </div>
-<button class="px-3 h-8 rounded-full bg-surface-container text-ink-secondary font-label-sm text-label-sm hover:text-ink-primary transition-colors" type="button">
+<button data-action="disclose" data-target="#s09-time-picker" aria-expanded="false" aria-controls="s09-time-picker" class="px-3 h-11 rounded-full bg-surface-container text-ink-secondary font-label-sm text-label-sm hover:text-ink-primary transition-colors" type="button">
         시간 변경
       </button>
+</div>
+<div id="s09-time-picker" hidden class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-2 -mt-1">
+<p class="font-label-sm text-label-sm text-ink-secondary">일요일 루틴, 언제가 편할까요?</p>
+<div class="flex flex-wrap gap-2" data-group="s09-time">
+<button type="button" data-action="select" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">아침</button>
+<button type="button" data-action="select" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">점심</button>
+<button type="button" data-action="select" class="h-11 min-w-[48px] px-3 rounded-full bg-surface text-ink-primary font-label-md text-label-md border border-border-hairline transition-colors">저녁</button>
+</div>
+<button type="button" data-action="save" data-require="[data-group=s09-time]" data-msg="일요일 루틴 시간을 바꿨어요" class="h-11 rounded-full bg-ink-primary text-surface-container-lowest font-label-md text-label-md hover:opacity-90 transition-all">이 시간으로 바꾸기</button>
 </div>
 </div>
 <!-- Warm Empathy & Next Week Planning Card -->
@@ -287,20 +306,167 @@
 </div>
 </div>
 <!-- Forward-looking Action Button -->
-<button class="w-full h-12 rounded-full bg-surface text-ink-primary font-label-lg text-label-lg border border-border-interactive/40 flex items-center justify-center gap-2 hover:bg-surface-container transition-all active:scale-98" type="button">
+<button data-goto="s07" class="w-full h-12 rounded-full bg-surface text-ink-primary font-label-lg text-label-lg border border-border-interactive/40 flex items-center justify-center gap-2 hover:bg-surface-container transition-all active:scale-98" type="button">
 <span>다음 주 운동 일정 미리 정하기</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 </div>
 </div>
 <script>
-  // Micro-interactions: Tab Switch, Simple Feedback
-  document.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      if (this.innerText.includes('몸 변화')) {
-        // Soft cue for Body Changes tab
-        alert('신체 정렬 및 자세 피로도 통계 화면으로 이동합니다.');
+  // 미룬 운동 옮기기: 고른 요일로 표시를 바꿉니다.
+  document.getElementById('s09-move-confirm').addEventListener('click', function () {
+    var picked = document.querySelector('#s09-move-days [aria-pressed="true"]');
+    var days = document.getElementById('s09-move-days');
+    if (!picked) {
+      days.classList.add('pk-invalid');
+      var err = days.nextElementSibling;
+      if (!err || !err.classList.contains('pk-error')) {
+        err = document.createElement('p'); err.className = 'pk-error'; err.setAttribute('role', 'alert');
+        days.insertAdjacentElement('afterend', err);
       }
+      err.textContent = days.getAttribute('data-error');
+      return;
+    }
+    var d = picked.getAttribute('data-day');
+    document.getElementById('s09-moved-label').textContent = d + '요일로 옮겼어요';
+    document.getElementById('s09-move-picker').hidden = true;
+    var opener = document.querySelector('[aria-controls="s09-move-picker"]');
+    if (opener) opener.setAttribute('aria-expanded', 'false');
+    window.pkToast && window.pkToast(d + '요일로 옮겼어요');
+  });
+  // 날짜 칸: 키보드 Enter/Space도 누름으로 처리합니다.
+  document.querySelectorAll('[role="button"][data-goto]').forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
     });
   });
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s01-오늘" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s03-운동하기" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="s09-이번-주-·-운동-일정" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav></body></html>
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s01-오늘" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="s03-운동하기" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="s09-이번-주-·-운동-일정" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav><!-- proto-kit:start (_tools/apply_kit.py가 넣는 공통 조작 도구. 직접 고치지 말고 _tools/proto-kit.html을 고친 뒤 apply_kit.py 실행) -->
+<style id="proto-kit-style">
+[data-action][aria-pressed="true"]:not([data-keep-style]),[data-action="tab"][aria-selected="true"]:not([data-keep-style]){background-color:#1c1c1c!important;color:#fff!important;border-color:#1c1c1c!important}
+.pk-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9999;background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:999px;font:500 13px/18px Inter,"Noto Sans KR",sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.pk-toast.on{opacity:1}
+.pk-invalid{box-shadow:0 0 0 2px #a1690c!important}
+.pk-error{color:#643f00;font-size:13px;line-height:18px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  function one(s,r){return (r||document).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  var timer;
+  function toast(m){
+    if(!m) return;
+    var el=one('.pk-toast');
+    if(!el){el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+    el.textContent=m;el.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){el.classList.remove('on');},1800);
+  }
+  window.pkToast=toast;
+  function group(el){return el.closest('[data-group]')||el.parentElement;}
+  function fieldValue(f){
+    if(f.matches('input,textarea,select')) return f.value.trim();
+    return all('[aria-pressed="true"],[aria-selected="true"],:checked',f).length?'x':'';
+  }
+  function valid(el){
+    var sel=el.getAttribute('data-require'); if(!sel) return true;
+    var ok=true;
+    sel.split(',').forEach(function(s){
+      var f=one(s.trim()); if(!f) return;
+      var err=f.nextElementSibling&&f.nextElementSibling.classList.contains('pk-error')?f.nextElementSibling:null;
+      if(!fieldValue(f)){
+        ok=false;f.classList.add('pk-invalid');
+        if(!err){err=document.createElement('p');err.className='pk-error';err.setAttribute('role','alert');f.insertAdjacentElement('afterend',err);}
+        err.textContent=f.getAttribute('data-error')||'먼저 골라 주세요';
+      }else{f.classList.remove('pk-invalid');if(err)err.remove();}
+    });
+    return ok;
+  }
+  function clearInvalid(f){
+    var root=f.closest('.pk-invalid')||f; if(!root.classList.contains('pk-invalid')) return;
+    if(fieldValue(root)){root.classList.remove('pk-invalid');var er=root.nextElementSibling;if(er&&er.classList.contains('pk-error'))er.remove();}
+  }
+  function applyFilter(from){
+    var root=from&&from.closest?from.closest('[data-filter-scope]'):null; if(!root) return;
+    var want={};
+    all('[data-filter][aria-pressed="true"]',root).forEach(function(b){
+      var kv=b.getAttribute('data-filter').split(':');
+      if(kv[1]!=='all'){(want[kv[0]]=want[kv[0]]||[]).push(kv[1]);}
+    });
+    var qEl=one('[data-filter-query]',root), q=qEl?qEl.value.trim():'';
+    var n=0;
+    all('[data-tags]',root).forEach(function(it){
+      var tags=' '+it.getAttribute('data-tags')+' ';
+      var ok=Object.keys(want).every(function(k){return want[k].some(function(v){return tags.indexOf(' '+k+':'+v+' ')>=0;});})
+        &&(!q||it.textContent.indexOf(q)>=0||tags.indexOf(q)>=0);
+      it.hidden=!ok; if(ok)n++;
+    });
+    all('[data-count]',root).forEach(function(c){c.textContent=n;});
+    all('[data-empty]',root).forEach(function(e){e.hidden=n>0;});
+  }
+  window.pkFilter=applyFilter;
+  document.addEventListener('proto-before-goto',function(e){
+    var el=e.target;
+    if(!valid(el)){e.preventDefault();return;}
+    toast(el.getAttribute('data-msg'));
+  });
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]'); if(!el) return;
+    var a=el.getAttribute('data-action');
+    if(el.tagName==='A') e.preventDefault();
+    var goes=el.hasAttribute('data-goto');
+    if(a==='select'){
+      all('[data-action="select"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false');});
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='multi'||a==='toggle'){
+      var on=el.getAttribute('aria-pressed')!=='true';
+      if(a==='multi'&&el.hasAttribute('data-exclusive')&&on){all('[data-action="multi"]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      else if(a==='multi'&&on){all('[data-action="multi"][data-exclusive]',group(el)).forEach(function(b){b.setAttribute('aria-pressed','false');});}
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(el.getAttribute('data-msg-on')&&on) toast(el.getAttribute('data-msg-on'));
+      if(el.getAttribute('data-msg-off')&&!on) toast(el.getAttribute('data-msg-off'));
+      applyFilter(el);clearInvalid(group(el));
+    }else if(a==='step'){
+      var tg=one(el.getAttribute('data-target')); if(!tg) return;
+      var d=parseFloat(el.getAttribute('data-delta')||'1'),dec=+(tg.getAttribute('data-decimals')||0);
+      var mn=parseFloat(tg.getAttribute('data-min')),mx=parseFloat(tg.getAttribute('data-max'));
+      var v=parseFloat(tg.textContent.replace(/[^0-9.\-]/g,''))+d;
+      if(!isNaN(mn))v=Math.max(mn,v); if(!isNaN(mx))v=Math.min(mx,v);
+      tg.textContent=v.toFixed(dec);
+      tg.dispatchEvent(new CustomEvent('pk-change',{bubbles:true}));
+    }else if(a==='disclose'){
+      var p=one(el.getAttribute('data-target')); if(!p) return;
+      p.hidden=!p.hidden; el.setAttribute('aria-expanded',String(!p.hidden));
+    }else if(a==='tab'){
+      all('[data-action="tab"]',group(el)).forEach(function(b){
+        b.setAttribute('aria-selected',b===el?'true':'false');
+        var p=one(b.getAttribute('data-target')||'#__none'); if(p) p.hidden=b!==el;
+      });
+    }else if(a==='dismiss'){
+      var c=el.closest(el.getAttribute('data-target')||'[data-dismissable]'); if(c) c.hidden=true;
+      if(!goes) toast(el.getAttribute('data-msg'));
+    }else if(a==='reset'){
+      var s=el.closest('[data-filter-scope]')||document;
+      all('[data-action="select"],[data-action="multi"]',s).forEach(function(b){b.setAttribute('aria-pressed',b.hasAttribute('data-default')?'true':'false');});
+      var qi=one('[data-filter-query]',s); if(qi) qi.value='';
+      applyFilter(el);
+    }else if((a==='save'||a==='toast')&&!goes){
+      if(a==='save'&&!valid(el)) return;
+      toast(el.getAttribute('data-msg')||(a==='save'?'저장했어요':''));
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=e.target;
+    if(el.matches('button,a[href],input,select,textarea,summary')) return;
+    if(el.matches('[role=button],[data-goto],[data-action]')){e.preventDefault();el.click();}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.matches('[data-filter-query]')) applyFilter(t);
+    if(t.matches('input[type=range][data-output]')){var o=one(t.getAttribute('data-output'));if(o)o.textContent=t.value;}
+    clearInvalid(t);
+  });
+})();
+</script>
+<!-- proto-kit:end -->
+</body></html>
