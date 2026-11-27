@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#424753", "primary": "#0059bd", "border-hairline": "#eceae4", "primary-fixed": "#d8e2ff", "on-secondary": "#ffffff", "secondary": "#506352", "sage-pale": "#ced4b8", "on-primary-fixed": "#001a41", "on-secondary-fixed": "#0e1f12", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "primary-container": "#2a72de", "on-primary-fixed-variant": "#004494", "secondary-fixed-dim": "#b7ccb7", "secondary-container": "#d0e5cf", "forest": "#224228", "surface-container": "#f0eded", "surface-container-highest": "#e5e2e1", "on-primary-container": "#fffdff", "outline": "#727785", "surface-tint": "#005bc1", "on-error-container": "#93000a", "inverse-primary": "#adc6ff", "inverse-surface": "#313030", "canvas": "#f7f4ed", "tertiary-fixed-dim": "#feb95b", "on-secondary-container": "#546756", "on-background": "#1b1b1b", "ink-caption": "#8c8a85", "inverse-on-surface": "#f3f0ef", "tertiary": "#815200", "background": "#fcf9f8", "primary-fixed-dim": "#adc6ff", "on-tertiary-fixed": "#2a1800", "gold-soft": "#ddaa61", "tertiary-container": "#a1690c", "on-secondary-fixed-variant": "#394b3b", "surface-container-low": "#f6f3f2", "border-interactive": "#4a4741", "surface-variant": "#e5e2e1", "on-tertiary-container": "#fffcff", "on-tertiary": "#ffffff", "surface-container-high": "#eae7e7", "on-error": "#ffffff", "surface": "#ffffff", "surface-subtle": "#eceae4", "ink-primary": "#1c1c1c", "secondary-fixed": "#d3e8d2", "ink-secondary": "#5f5f5d", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#643f00", "surface-dim": "#dcd9d9", "outline-variant": "#c2c6d5", "tertiary-fixed": "#ffddb6", "surface-bright": "#fcf9f8", "on-surface": "#1b1b1b", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-xs": "0.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem" }, "fontFamily": { "title-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "title-md": ["17px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-xl": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "body-lg": ["17px", {"lineHeight": "26px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "label-lg": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600"}], "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f7f4ed;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}nav[data-active-classes] a.is-active{color:#1c1c1c!important;font-weight:600!important;}nav[data-active-classes] a.is-active .material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;}nav[data-active-classes] a.is-active .active-bar{opacity:1!important;transform:scaleX(1)!important;}</style></head><body class="bg-canvas text-ink-primary font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-secondary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 max-w-[480px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-headline-md text-headline-md tracking-tight text-ink-primary uppercase select-none">AX YOUR BODY</span></div><div class="flex items-center gap-3"><span class="sr-only">Routines And Workouts</span><a class="w-11 h-11 flex items-center justify-center rounded-full hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary-container/40" data-path="my-profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCzwAxv7GJjca4K5vQKsto7f7lDl44vN9dmUugdA2D2H1pD4nnFhWnS4FoqfAEKx2YYr3t5NkBlzSdAddY0dNNWcU0H1VqPp2Xkf2YwMe5bxiHnH86QRs3F2WpTQxHnuQ4x2-tuqH-bGVFttGLXvigiZjqtfSVLn-aqQOlppLzOJ7iHnyVNamRulJSwxyGZ3-Gak2Hiff8MxtFJ4TfFTbbzPL1GMjcfqjAW2CfRm1E2"/></a></div></div></header><main class="flex-1 flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-16 pb-24 bg-canvas min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Top Greeting & Search Header -->
+<section class="flex flex-col gap-space-sm mb-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-ink-caption tracking-wider uppercase">ROUTINE LIBRARY</span>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-ink-primary tracking-tight">운동하기</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-ink-secondary shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0, 'wght' 400;">spa</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary">오늘 몸이 필요로 하는 만큼, 5분이어도 충분해요.</p>
+<!-- Warm Minimal Search Bar -->
+<div class="relative w-full mt-space-xs">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-caption">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-11 pr-4 bg-surface text-ink-primary font-body-sm text-body-sm rounded-full placeholder:text-ink-caption focus:outline-none focus:ring-2 focus:ring-primary-container/30 transition-all shadow-sm" placeholder="루틴이나 영상 검색 (예: 폼롤러, 목·어깨)" type="text"/>
+<button aria-label="필터 초기화" class="absolute inset-y-0 right-1.5 my-auto h-9 px-3 flex items-center gap-1 bg-surface-subtle text-ink-secondary rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</section>
+<!-- Filter Groups Section (Delightful Tactile Chips) -->
+<section class="flex flex-col gap-space-sm mb-space-lg">
+<!-- Time Filter -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="time-filter-group">
+<span class="font-label-sm text-label-sm text-ink-caption shrink-0 mr-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 시간
+      </span>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface text-ink-secondary transition-all shrink-0 shadow-sm" data-category="time" data-value="all" type="button">전체</button>
+<!-- Default active (5min) per user spec -->
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-ink-primary text-surface transition-all shrink-0 shadow-sm flex items-center gap-1 active" data-category="time" data-value="5m" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-gold-soft inline-block"></span>
+        5분
+      </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface text-ink-secondary transition-all shrink-0 shadow-sm" data-category="time" data-value="10m" type="button">10분</button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface text-ink-secondary transition-all shrink-0 shadow-sm" data-category="time" data-value="20m" type="button">20분</button>
+</div>
+<!-- Goal & Intensity Sub-bar -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<span class="font-label-sm text-label-sm text-ink-caption shrink-0 mr-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">filter_alt</span> 필터
+      </span>
+<button class="filter-chip px-3 py-1 rounded-full font-body-sm text-body-sm bg-surface text-ink-secondary transition-all shrink-0 shadow-sm flex items-center gap-1" data-category="goal" data-value="posture" type="button">
+<span class="text-sage-pale font-bold">·</span> 자세
+      </button>
+<button class="filter-chip px-3 py-1 rounded-full font-body-sm text-body-sm bg-surface text-ink-secondary transition-all shrink-0 shadow-sm flex items-center gap-1" data-category="goal" data-value="stamina" type="button">
+<span class="text-gold-soft font-bold">·</span> 체력
+      </button>
+<div class="h-4 w-[1px] bg-ink-caption/20 mx-0.5 shrink-0"></div>
+<button class="filter-chip px-3 py-1 rounded-full font-body-sm text-body-sm bg-secondary-container text-on-secondary-container transition-all shrink-0 shadow-sm" type="button">
+        가볍게
+      </button>
+<button class="filter-chip px-3 py-1 rounded-full font-body-sm text-body-sm bg-surface text-ink-secondary transition-all shrink-0 shadow-sm" type="button">
+        보통
+      </button>
+<button class="filter-chip px-3 py-1 rounded-full font-body-sm text-body-sm bg-surface text-ink-secondary transition-all shrink-0 shadow-sm" type="button">
+        힘차게
+      </button>
+</div>
+</section>
+<!-- Motivational Warm Micro-Banner -->
+<div class="flex items-center justify-between px-4 py-3 rounded-[14px] bg-secondary-container/40 text-on-secondary-container mb-space-md">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-forest text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">오늘 퇴근 후 피로가 쌓였나요?</span>
+<span class="font-body-sm text-body-sm opacity-80">옷을 갈아입지 않고도 할 수 있는 5분 루틴을 골라보세요.</span>
+</div>
+</div>
+</div>
+<!-- Routine Cards List -->
+<div class="flex flex-col gap-space-md" id="routines-list">
+<!-- CARD 1: [추천] 거북목 완화 5분 자세 루틴 -->
+<article class="group relative bg-surface rounded-[14px] p-5 shadow-sm transition-all hover:shadow-md cursor-pointer flex flex-col gap-3">
+<!-- Top Meta Eyebrow & Badges -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-forest text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            오늘 추천
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-ink-secondary">
+            영상 2개
+          </span>
+</div>
+<div class="flex items-center gap-1 text-ink-caption font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>1.8만회</span>
+</div>
+</div>
+<!-- Visual Thumbnail & Title Section -->
+<div class="flex gap-3.5 items-start">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A serene warm-toned photo of a person gently stretching their neck and upper back on a linen mat in a sunlit Scandinavian living room with soft cream and sage green accents, high quality photography, calm mindful atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYVMG-exjlgKaLPrQYpXtY-88Fqw0q0Ow5Mw7QIkUEcZkxrzsq5HlrmRdfFTc0RYlZ8LTEepOP3faCYrU67LAldKwKQgLQnc-6r35TiYd8QXZdA7zLdu3nH-OfsIgMrsFMLqxzhzuxsGzonEx_UofW_5595mhQPjWdP51ZV1wyyz64HNYyJa-DYJ5FWdeYJr3fMIDEyRFUpmNk9FzffDnZW-arMtng6IhPuAsMiATT"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-ink-primary/75 text-surface font-label-sm text-label-sm flex items-center">
+            5:20
+          </div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-ink-primary tracking-tight group-hover:text-primary transition-colors">
+              거북목 완화 5분 자세 루틴
+            </h2>
+<p class="font-body-sm text-body-sm text-ink-secondary line-clamp-2 mt-1">
+              모니터를 오래 본 날, 목과 굽은 등을 편안하게 펴주는 스트레칭
+            </p>
+</div>
+<!-- Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mt-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">5분</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">가볍게</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">목·어깨</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-ink-caption">맨몸 · 의자에서 가능</span>
+<button class="h-10 px-4 rounded-full bg-ink-primary text-surface font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-forest shadow-sm active:scale-95">
+<span>바로 시작</span>
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+</div>
+</article>
+<!-- CARD 2: 퇴근 후 허리 편한 코어·자세 루틴 -->
+<article class="group relative bg-surface rounded-[14px] p-5 shadow-sm transition-all hover:shadow-md cursor-pointer flex flex-col gap-3">
+<!-- Top Meta Eyebrow & Badges -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-soft/20 text-tertiary font-label-sm text-label-sm">
+            저녁 시간 인기
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-ink-secondary">
+            영상 3개
+          </span>
+</div>
+<div class="flex items-center gap-1 text-ink-caption font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>94% 만족</span>
+</div>
+</div>
+<!-- Visual Thumbnail & Title Section -->
+<div class="flex gap-3.5 items-start">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A tranquil interior scene of an instructor gently demonstrating a gentle lumbar pelvic floor stretch, warm wood floors, soft natural lighting, peaceful minimalist paper tone palette, non-intimidating posture, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs84ScQnDwOUlfvrs-3GJ9lqGh4LbesOv7jKXoQwJIMHmk15A0TpQ1qophohBobSxBDkSdGRN0ppSAu9ZwfrJ9c7i-mgJ_m033XXGymoqe9HWkib2a-Y_mA4I3w-Yv0ir-cFtc8056eyZ6OHd_Jk50J3Tyt8WAunonwbH5UBtcwbvz0sheG_1cpYUEDzQR0kvHRLOs5EsGRZTFDtuS5KWLFUwn0qLFUC5vtweVDedv"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-ink-primary/75 text-surface font-label-sm text-label-sm flex items-center">
+            10:45
+          </div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-ink-primary tracking-tight group-hover:text-primary transition-colors">
+              퇴근 후 허리 편한 코어·자세 루틴
+            </h2>
+<p class="font-body-sm text-body-sm text-ink-secondary line-clamp-2 mt-1">
+              오래 앉아 굳은 골반과 허리를 부드럽게 지지하는 동작
+            </p>
+</div>
+<!-- Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mt-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">10분</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">보통</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">허리</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-ink-caption">요가 매트 권장</span>
+<button class="h-10 px-4 rounded-full bg-surface-subtle text-ink-primary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-variant shadow-sm active:scale-95">
+<span>상세 보기</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</article>
+<!-- CARD 3: 바쁜 날 5분 침대 스트레칭 -->
+<article class="group relative bg-surface rounded-[14px] p-5 shadow-sm transition-all hover:shadow-md cursor-pointer flex flex-col gap-3">
+<!-- Top Meta Eyebrow & Badges -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">bedtime</span>
+            잠들기 전
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-ink-secondary">
+            영상 2개
+          </span>
+</div>
+<span class="font-body-sm text-body-sm text-ink-caption">부담 없는 5분</span>
+</div>
+<!-- Visual Thumbnail & Title Section -->
+<div class="flex gap-3.5 items-start">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A warm cozy bedroom environment showing a peaceful stretch performed lying down, soft cream linen duvet, gentle evening lamp glow, relaxing restorative feeling, editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVo37kIAz3Kf4dOY8bDgoFhob3ue7T-PS2FNBIdLrFLY5mP2PQ2R3SD65CHp-tGfYSy773qxicatgVsOlBqUHzWCEDsn1janEkfMpAB_8PDvbzSF3OLdgj0eoxIWmC4kgSg33oa0Q_2i4RzXwLgljP626AHkOq9CG1hGwFrX3zd_jEIGrX4VIj3ZC108pBoSrjDMM4E2Y9_kOjP_klghttcet2-sy69d3Y5UC5HDhZ"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-ink-primary/75 text-surface font-label-sm text-label-sm flex items-center">
+            5:10
+          </div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-ink-primary tracking-tight group-hover:text-primary transition-colors">
+              바쁜 날 5분 침대 스트레칭
+            </h2>
+<p class="font-body-sm text-body-sm text-ink-secondary line-clamp-2 mt-1">
+              누워서 바로 따라 할 수 있는 가벼운 이완 동작
+            </p>
+</div>
+<!-- Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mt-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">5분</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">가볍게</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">전신</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-ink-caption">침대 위 맨몸</span>
+<button class="h-10 px-4 rounded-full bg-surface-subtle text-ink-primary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-variant shadow-sm active:scale-95">
+<span>상세 보기</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</article>
+<!-- CARD 4: 주말 리듬 복귀 체력 루틴 -->
+<article class="group relative bg-surface rounded-[14px] p-5 shadow-sm transition-all hover:shadow-md cursor-pointer flex flex-col gap-3">
+<!-- Top Meta Eyebrow & Badges -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+            에너지 충전
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-ink-secondary">
+            영상 4개
+          </span>
+</div>
+<div class="flex items-center gap-1 text-ink-caption font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>기분 전환</span>
+</div>
+</div>
+<!-- Visual Thumbnail & Title Section -->
+<div class="flex gap-3.5 items-start">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A person doing an uplifting rhythmic low-impact aerobic and mobility exercise in a bright morning apartment with potted plants, gentle movement, warm sunlight, inspiring and peaceful lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEPG5SS6ZG16GBrAG6WiB5ro7zKyF0RmIgnJhEYHuHQudRfUlBwL18SUal0oAHinszksmCulgfZNSlJ-toESKl0jJNfiAzSEH-4aAaA59_jirOwHg75JhilUmhk4hSK51FPO4o4vWsOIfWyc9n_xTf9_i5Xlgjk9sAC5FrpK9wVd6cLWy9xiR6B6IC9ocJW5pbs-LbuRaDDMsjYK1KbVC2rSiu-Qw_LuIilPaNlkCF"/>
+<div class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-ink-primary/75 text-surface font-label-sm text-label-sm flex items-center">
+            20:15
+          </div>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-ink-primary tracking-tight group-hover:text-primary transition-colors">
+              주말 리듬 복귀 체력 루틴
+            </h2>
+<p class="font-body-sm text-body-sm text-ink-secondary line-clamp-2 mt-1">
+              무기력함을 털어내고 활기를 깨우는 전신 순환 흐름
+            </p>
+</div>
+<!-- Tags -->
+<div class="flex items-center gap-1.5 flex-wrap mt-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">20분</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">힘차게</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-ink-secondary">체력</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-2 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-ink-caption">운동화 또는 양말</span>
+<button class="h-10 px-4 rounded-full bg-surface-subtle text-ink-primary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-variant shadow-sm active:scale-95">
+<span>상세 보기</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Quiet End Quote / Non-punitive Touch -->
+<div class="mt-8 mb-4 text-center px-4">
+<p class="font-body-sm text-body-sm text-ink-caption">
+      "언제든 멈추고 쉬어도 괜찮아요. 시작한 것만으로도 충분합니다."
+    </p>
+</div>
+</div>
+<script>
+  // Ensure the bottom tab bar shows "운동하기" as currently active
+  document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (path === 'routines-and-workouts') {
+        link.classList.add('is-active');
+      } else {
+        link.classList.remove('is-active');
+      }
+    });
+
+    // Tactile toggle for filter chips
+    const filterChips = document.querySelectorAll('.filter-chip');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        const category = chip.getAttribute('data-category');
+        if (category === 'time') {
+          // Single select for time group
+          document.querySelectorAll('.filter-chip[data-category="time"]').forEach(c => {
+            c.classList.remove('bg-ink-primary', 'text-surface');
+            c.classList.add('bg-surface', 'text-ink-secondary');
+            const dot = c.querySelector('.bg-gold-soft');
+            if (dot) dot.remove();
+          });
+          chip.classList.remove('bg-surface', 'text-ink-secondary');
+          chip.classList.add('bg-ink-primary', 'text-surface');
+        } else {
+          // Subtle toggle for other filters
+          const isSelected = chip.classList.contains('bg-ink-primary');
+          if (isSelected) {
+            chip.classList.remove('bg-ink-primary', 'text-surface');
+            chip.classList.add('bg-surface', 'text-ink-secondary');
+          } else {
+            chip.classList.remove('bg-surface', 'text-ink-secondary', 'bg-secondary-container');
+            chip.classList.add('bg-ink-primary', 'text-surface');
+          }
+        }
+      });
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.03)]" data-active-classes="is-active"><div class="flex justify-around items-center h-20 max-w-[480px] mx-auto px-space-md"><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="daily-home" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">calendar_today</span><span class="font-label-md text-label-md tracking-tight">오늘</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a aria-current="page" class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary is-active" data-path="routines-and-workouts" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">fitness_center</span><span class="font-label-md text-label-md tracking-tight">운동하기</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a><a class="group relative flex flex-col items-center justify-center min-w-[64px] min-h-[48px] py-1 text-ink-caption transition-colors hover:text-ink-primary" data-path="weekly-review" href="#"><span class="material-symbols-outlined text-[24px] mb-0.5" style="font-variation-settings:'FILL' 0,'wght' 400;">auto_graph</span><span class="font-label-md text-label-md tracking-tight">이번 주</span><span class="active-bar absolute -bottom-1 w-5 h-[2px] bg-ink-primary rounded-full opacity-0 transform scale-x-0 transition-all duration-200"></span></a></div></nav></body></html>

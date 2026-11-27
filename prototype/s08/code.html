@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f7f4ed;color:#1c1c1c;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 1.25rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-primary-container": "#fffdff", "ink-caption": "#8c8a85", "surface-container-highest": "#e5e2e1", "tertiary": "#815200", "surface-container-high": "#eae7e7", "inverse-primary": "#adc6ff", "surface-bright": "#fcf9f8", "primary-fixed-dim": "#adc6ff", "on-primary-fixed-variant": "#004494", "primary": "#0059bd", "surface-tint": "#005bc1", "on-secondary-fixed": "#0e1f12", "on-primary-fixed": "#001a41", "on-error-container": "#93000a", "secondary": "#506352", "inverse-surface": "#313030", "border-hairline": "#eceae4", "ink-primary": "#1c1c1c", "forest": "#224228", "ink-secondary": "#5f5f5d", "canvas": "#f7f4ed", "on-surface": "#1b1b1b", "on-tertiary-fixed": "#2a1800", "on-background": "#1b1b1b", "error": "#ba1a1a", "on-tertiary-container": "#fffcff", "surface-variant": "#e5e2e1", "tertiary-fixed": "#ffddb6", "tertiary-fixed-dim": "#feb95b", "on-secondary-container": "#546756", "inverse-on-surface": "#f3f0ef", "on-secondary": "#ffffff", "error-container": "#ffdad6", "primary-fixed": "#d8e2ff", "surface-subtle": "#eceae4", "outline-variant": "#c2c6d5", "outline": "#727785", "on-tertiary-fixed-variant": "#643f00", "surface-dim": "#dcd9d9", "sage-pale": "#ced4b8", "surface-container-low": "#f6f3f2", "tertiary-container": "#a1690c", "surface-container": "#f0eded", "border-interactive": "#4a4741", "primary-container": "#2a72de", "secondary-fixed": "#d3e8d2", "secondary-container": "#d0e5cf", "background": "#fcf9f8", "secondary-fixed-dim": "#b7ccb7", "surface": "#ffffff", "on-secondary-fixed-variant": "#394b3b", "on-surface-variant": "#424753", "gold-soft": "#ddaa61", "surface-container-lowest": "#ffffff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "margin": "1.25rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xl": "2rem", "space-xs": "0.25rem" }, fontFamily: { "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Inter"] }, fontSize: { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-xl": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "title-md": ["17px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-canvas text-ink-primary font-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-canvas/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin max-w-[480px] mx-auto flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="뒤로가기" class="h-11 px-space-xs -ml-space-xs flex items-center gap-1 text-ink-primary hover:text-ink-secondary active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span><span class="font-label-md text-label-md text-ink-secondary hidden sm:inline">운동하기</span></button><h1 class="font-title-md text-title-md text-ink-primary truncate max-w-[200px]">S04 Routine Detail</h1></div><div class="flex items-center gap-space-xs"><button aria-label="북마크 저장" class="w-11 h-11 flex items-center justify-center rounded-full text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle transition-colors"><span class="material-symbols-outlined text-[22px]">bookmark_border</span></button><button aria-label="루틴 정보" class="w-11 h-11 flex items-center justify-center rounded-full text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle transition-colors"><span class="material-symbols-outlined text-[22px]">info</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full max-w-[480px] mx-auto px-margin pt-16 pb-safe bg-canvas"><div class="flex flex-col w-full pb-6">
+<!-- Backdrop Simulated Ambient Card / Bottom Sheet Container -->
+<div class="w-full bg-surface rounded-t-3xl shadow-xl overflow-hidden flex flex-col relative transition-all duration-300">
+<!-- Top Pull Handle -->
+<div class="w-full flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing">
+<div class="w-10 h-1.5 rounded-full bg-surface-container-highest"></div>
+</div>
+<!-- Sheet Header -->
+<div class="px-space-lg pt-1 pb-4 flex items-start justify-between">
+<div class="flex flex-col pr-2">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-block w-2 h-2 rounded-full bg-sage-pale"></span>
+<span class="font-label-sm text-label-sm text-ink-caption uppercase tracking-wider">Daily Wellness Check</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-ink-primary tracking-tight">오늘 몸 상태</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-1 leading-snug">
+          10초면 충분해요. 오늘 내 몸에 알맞은 루틴을 준비할게요.
+        </p>
+</div>
+<button aria-label="닫기" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-ink-secondary hover:text-ink-primary hover:bg-surface-subtle transition-colors" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Scrollable Question Form Section -->
+<div class="flex flex-col gap-6 px-space-lg pt-1 pb-4">
+<!-- Question 1: Sleep Duration -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">bedtime</span>
+<h3 class="font-title-md text-title-md text-ink-primary">잘 잤어요?</h3>
+</div>
+<span class="font-label-sm text-label-sm text-ink-caption">어제 수면 시간</span>
+</div>
+<!-- Pill Chip Choices -->
+<div class="grid grid-cols-4 gap-2" id="sleep-selector">
+<button class="sleep-chip h-11 px-2 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center justify-center transition-all hover:bg-surface-container" onclick="selectSleep(this, '4h')" type="button">
+            4시간 이하
+          </button>
+<button class="sleep-chip active-chip h-11 px-2 rounded-full bg-ink-primary text-on-primary font-label-md text-label-md flex items-center justify-center transition-all shadow-sm" onclick="selectSleep(this, '5h20m')" type="button">
+            5시간 20분
+          </button>
+<button class="sleep-chip h-11 px-2 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center justify-center transition-all hover:bg-surface-container" onclick="selectSleep(this, '6h')" type="button">
+            6시간
+          </button>
+<button class="sleep-chip h-11 px-2 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center justify-center transition-all hover:bg-surface-container" onclick="selectSleep(this, '7h+')" type="button">
+            7시간 이상
+          </button>
+</div>
+<div class="bg-surface-container-low rounded-xl px-3.5 py-2.5 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-secondary mt-0.5 shrink-0">spa</span>
+<p class="font-body-sm text-body-sm text-ink-secondary leading-snug">
+            수면 시간이 5시간 미만일 땐 부담 없는 5분 호흡·이완 루틴을 우선 권해드려요.
+          </p>
+</div>
+</section>
+<!-- Question 2: Condition / Energy 1~5 -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">mood</span>
+<h3 class="font-title-md text-title-md text-ink-primary">오늘 컨디션은요?</h3>
+</div>
+<span class="font-label-sm text-label-sm text-ink-caption">1 ~ 5단계</span>
+</div>
+<!-- 5-Level Horizontal Selector Cards -->
+<div class="grid grid-cols-5 gap-1.5" id="mood-selector">
+<!-- 1 -->
+<button class="mood-chip flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-surface-container-low transition-all hover:bg-surface-container" onclick="selectMood(this, 1)" type="button">
+<span class="text-xl mb-1 filter grayscale hover:grayscale-0 transition-transform hover:scale-110">😫</span>
+<span class="font-label-sm text-label-sm text-ink-secondary">무거워요</span>
+</button>
+<!-- 2 (Pre-selected for Persona: Lee Seo-yeon) -->
+<button class="mood-chip active-mood flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-secondary-container transition-all shadow-sm" onclick="selectMood(this, 2)" type="button">
+<span class="text-xl mb-1 transform scale-110">🥱</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container font-semibold">피곤해요</span>
+</button>
+<!-- 3 -->
+<button class="mood-chip flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-surface-container-low transition-all hover:bg-surface-container" onclick="selectMood(this, 3)" type="button">
+<span class="text-xl mb-1 filter grayscale hover:grayscale-0 transition-transform hover:scale-110">🙂</span>
+<span class="font-label-sm text-label-sm text-ink-secondary">보통예요</span>
+</button>
+<!-- 4 -->
+<button class="mood-chip flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-surface-container-low transition-all hover:bg-surface-container" onclick="selectMood(this, 4)" type="button">
+<span class="text-xl mb-1 filter grayscale hover:grayscale-0 transition-transform hover:scale-110">🌿</span>
+<span class="font-label-sm text-label-sm text-ink-secondary">괜찮아요</span>
+</button>
+<!-- 5 -->
+<button class="mood-chip flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-surface-container-low transition-all hover:bg-surface-container" onclick="selectMood(this, 5)" type="button">
+<span class="text-xl mb-1 filter grayscale hover:grayscale-0 transition-transform hover:scale-110">⚡️</span>
+<span class="font-label-sm text-label-sm text-ink-secondary">활기차요</span>
+</button>
+</div>
+</section>
+<!-- Question 3: Pain Area Toggle -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">accessibility_new</span>
+<h3 class="font-title-md text-title-md text-ink-primary">어디가 뻐근하거나 아파요?</h3>
+</div>
+<span class="font-label-sm text-label-sm text-ink-caption">복수 선택 가능</span>
+</div>
+<div class="flex flex-wrap gap-2" id="pain-area-group">
+<!-- 목·어깨 Selected -->
+<button class="area-chip h-10 px-4 rounded-full bg-ink-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all" data-selected="true" onclick="togglePainArea(this)" type="button">
+<span class="material-symbols-outlined text-[16px] check-icon">check</span>
+<span>목 · 어깨</span>
+</button>
+<!-- 허리 -->
+<button class="area-chip h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container" data-selected="false" onclick="togglePainArea(this)" type="button">
+<span class="material-symbols-outlined text-[16px] check-icon hidden">check</span>
+<span>허리</span>
+</button>
+<!-- 등 / 날개뼈 -->
+<button class="area-chip h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container" data-selected="false" onclick="togglePainArea(this)" type="button">
+<span class="material-symbols-outlined text-[16px] check-icon hidden">check</span>
+<span>등 / 날개뼈</span>
+</button>
+<!-- 손목 / 팔 -->
+<button class="area-chip h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container" data-selected="false" onclick="togglePainArea(this)" type="button">
+<span class="material-symbols-outlined text-[16px] check-icon hidden">check</span>
+<span>손목</span>
+</button>
+<!-- 아픈 곳 없어요 -->
+<button class="h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container" data-selected="false" onclick="resetPainAreas(this)" type="button">
+<span>아픈 곳 없어요</span>
+</button>
+</div>
+</section>
+<!-- Question 4: Pain Intensity Slider (0~10) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+<h3 class="font-title-md text-title-md text-ink-primary">얼마나 신경 쓰이나요?</h3>
+</div>
+<!-- Numeric Badge -->
+<div class="flex items-center gap-1 bg-surface-container-high px-2.5 py-1 rounded-full">
+<span class="font-title-md text-title-md text-ink-primary font-semibold" id="slider-num">4</span>
+<span class="font-label-sm text-label-sm text-ink-caption">/ 10</span>
+</div>
+</div>
+<!-- Slider Card -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center text-ink-primary">
+<span class="font-label-lg text-label-lg text-ink-primary font-semibold" id="slider-status">4점 · 뻐근해서 신경 쓰여요</span>
+<span class="material-symbols-outlined text-[20px] text-gold-soft">self_improvement</span>
+</div>
+<!-- Tactile Range Slider -->
+<div class="relative flex items-center py-2">
+<input class="w-full h-2.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary focus:outline-none" id="pain-range" max="10" min="0" oninput="updatePainLevel(this.value)" type="range" value="4"/>
+</div>
+<!-- Range Anchors -->
+<div class="flex justify-between items-center text-ink-caption font-label-sm text-label-sm px-0.5">
+<span>0 편안해요</span>
+<span>5 뻐근해요</span>
+<span>10 많이 아파요</span>
+</div>
+</div>
+<!-- Reassuring Comfort Note (Non-judgmental) -->
+<div class="bg-secondary-container/40 rounded-2xl p-3.5 flex items-start gap-3">
+<div class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-forest">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-forest font-semibold mb-0.5">맞춤 보호 루틴 가이드</span>
+<p class="font-body-sm text-body-sm text-ink-secondary leading-relaxed">
+              기록해주신 부위와 통증에 맞춰 목·어깨에 강한 하중이 가지 않는 부드러운 이완과 자세 회복 동작만 선별해 드릴게요.
+            </p>
+</div>
+</div>
+</section>
+<!-- Action Button Group -->
+<div class="pt-2 flex flex-col items-center gap-3">
+<button class="w-full h-13 py-3.5 px-6 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 active:scale-[0.99] transition-transform shadow-md hover:bg-primary" onclick="saveAndProceed()" type="button">
+<span>저장하고 오늘 루틴 보기</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<p class="font-body-sm text-body-sm text-ink-caption text-center">
+          언제든 건너뛰어도 괜찮아요. 나를 탓하지 않는 하루.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function selectSleep(btn, val) {
+    const parent = document.getElementById('sleep-selector');
+    parent.querySelectorAll('.sleep-chip').forEach(c => {
+      c.className = 'sleep-chip h-11 px-2 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center justify-center transition-all hover:bg-surface-container';
+    });
+    btn.className = 'sleep-chip active-chip h-11 px-2 rounded-full bg-ink-primary text-on-primary font-label-md text-label-md flex items-center justify-center transition-all shadow-sm';
+  }
+
+  function selectMood(btn, score) {
+    const parent = document.getElementById('mood-selector');
+    parent.querySelectorAll('.mood-chip').forEach(m => {
+      m.className = 'mood-chip flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-surface-container-low transition-all hover:bg-surface-container';
+      const label = m.querySelector('span:last-child');
+      if (label) label.className = 'font-label-sm text-label-sm text-ink-secondary';
+      const emoji = m.querySelector('span:first-child');
+      if (emoji) emoji.classList.add('grayscale');
+    });
+
+    btn.className = 'mood-chip active-mood flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-secondary-container transition-all shadow-sm';
+    const label = btn.querySelector('span:last-child');
+    if (label) label.className = 'font-label-sm text-label-sm text-on-secondary-container font-semibold';
+    const emoji = btn.querySelector('span:first-child');
+    if (emoji) {
+      emoji.classList.remove('grayscale');
+      emoji.classList.add('scale-110');
+    }
+  }
+
+  function togglePainArea(btn) {
+    const isSelected = btn.getAttribute('data-selected') === 'true';
+    const checkIcon = btn.querySelector('.check-icon');
+    
+    if (isSelected) {
+      btn.setAttribute('data-selected', 'false');
+      btn.className = 'area-chip h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container';
+      if (checkIcon) checkIcon.classList.add('hidden');
+    } else {
+      btn.setAttribute('data-selected', 'true');
+      btn.className = 'area-chip h-10 px-4 rounded-full bg-ink-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all';
+      if (checkIcon) checkIcon.classList.remove('hidden');
+    }
+  }
+
+  function resetPainAreas(noneBtn) {
+    const group = document.getElementById('pain-area-group');
+    group.querySelectorAll('.area-chip').forEach(c => {
+      c.setAttribute('data-selected', 'false');
+      c.className = 'area-chip h-10 px-4 rounded-full bg-surface-container-low text-ink-secondary font-label-md text-label-md flex items-center gap-1.5 transition-all hover:bg-surface-container';
+      const check = c.querySelector('.check-icon');
+      if (check) check.classList.add('hidden');
+    });
+    noneBtn.className = 'h-10 px-4 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center gap-1.5 font-semibold transition-all';
+    
+    const slider = document.getElementById('pain-range');
+    if (slider) {
+      slider.value = 0;
+      updatePainLevel(0);
+    }
+  }
+
+  function updatePainLevel(val) {
+    const numDisplay = document.getElementById('slider-num');
+    const statusDisplay = document.getElementById('slider-status');
+    if (numDisplay) numDisplay.innerText = val;
+    
+    const descriptions = {
+      0: '0점 · 전혀 아프지 않아요',
+      1: '1점 · 미세하게 느껴져요',
+      2: '2점 · 약간 묵직해요',
+      3: '3점 · 조금 거슬려요',
+      4: '4점 · 뻐근해서 신경 쓰여요',
+      5: '5점 · 확실히 뻐근해요',
+      6: '6점 · 움직일 때 신경 쓰여요',
+      7: '7점 · 꽤 불편해요',
+      8: '8점 · 피로감이 심해요',
+      9: '9점 · 움직임이 힘들어요',
+      10: '10점 · 쉬어가고 싶어요'
+    };
+    if (statusDisplay) statusDisplay.innerText = descriptions[val] || `${val}점`;
+  }
+
+  function saveAndProceed() {
+    window.location.hash = '#routine-view';
+    // Visual feedback
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-ink-primary text-on-primary px-5 py-2.5 rounded-full font-label-md text-label-md shadow-lg flex items-center gap-2 z-50 animate-fade-in';
+    toast.innerHTML = '<span class="material-symbols-outlined text-[18px] text-sage-pale">check_circle</span> 맞춤 루틴이 업데이트되었어요';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2400);
+  }
+</script></main></body></html>
