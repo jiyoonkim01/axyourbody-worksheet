@@ -1,7 +1,7 @@
 # AX YOUR BODY 프로토타입 일괄 다듬기 — 세부 작업 규칙
 
 > `/goal` 프롬프트(`docs/goals/prototype-polish.md`)의 2) 작업 세부 규칙에서 이 파일을 그대로 적용합니다.
-> 모든 경로는 작업 폴더 `/Users/SAMSUNG/Desktop/ax-wave-uxui/prototype` 기준입니다. 워크시트 저장소(jiyoonkim01/axyourbody-worksheet) 안의 폴더이며, 작업은 `goal/prototype-polish` 브랜치에서 합니다.
+> 모든 경로는 작업 폴더 `/Users/SAMSUNG/Desktop/ax-wave-uxui/ax-wave-uxui/prototype` 기준입니다. 워크시트 저장소(jiyoonkim01/axyourbody-worksheet) 안의 폴더이며, 작업은 `goal/prototype-polish` 브랜치에서 합니다.
 > 화면 간 흐름과 화면 안 조작은 2026-11-27 `/aztks` 작업으로 먼저 채워 두었습니다. 이번 작업은 그 위에서 슬롭을 없애고, 레이아웃·화면 표현을 다듬고, 상태 미리 보기를 채우는 일입니다.
 
 ## 0. 이번 작업의 세 가지 목표
@@ -14,9 +14,9 @@
 
 | 문서 | 쓰는 곳 |
 |---|---|
-| `/Users/SAMSUNG/Desktop/ax-wave-uxui/screen.md` | 화면 목록, 과업별 흐름, 갈림길, 상태 화면 15개 |
+| `/Users/SAMSUNG/Desktop/ax-wave-uxui/ax-wave-uxui/screen.md` | 화면 목록, 과업별 흐름, 갈림길, 상태 화면 15개 |
 | `/Users/SAMSUNG/Desktop/ax-wave-uxui/screen_spec.md` | 화면마다 목적, 진입, 화면 요소, 주요 행동, 상태 |
-| `/Users/SAMSUNG/Desktop/ax-wave-uxui/worksheet.md` | 용어 대조표(사용자 용어), 서비스 구조 설명서 8번 "하지 말 것" |
+| `/Users/SAMSUNG/Desktop/ax-wave-uxui/ax-wave-uxui/worksheet.md` | 용어 대조표(사용자 용어), 서비스 구조 설명서 8번 "하지 말 것" |
 | `warm_paper_editorial/DESIGN.md` | 색, 글꼴, 둥근 정도, 48px 누르는 영역, 빨간색 금지, 자책 없는 어조 |
 | `_tools/check.py` | 기계 점검. 결과 숫자가 끝나는 조건의 근거입니다 |
 
@@ -260,7 +260,7 @@
   5. 결과 기록
 - **수량:** 한 바퀴에 고치는 곳은 30곳까지입니다. 화면 하나에 5바퀴까지 돕니다.
 - **커밋:** 바퀴가 끝날 때마다 `goal/prototype-polish` 브랜치에 커밋합니다.
-  - `git add prototype`만 하고, 다른 경로는 커밋하지 않습니다.
+  - `git add ax-wave-uxui/prototype`만 하고, 다른 경로는 커밋하지 않습니다.
   - 메시지 형식: `polish(<화면 id>): round <n> · <VERDICT>`
 - **순서:** 과업 1 흐름을 먼저 합니다.
   - s01 → s02 → s03 → s04 → s05_1 → s05_2 → s06

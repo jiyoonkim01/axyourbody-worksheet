@@ -7,7 +7,7 @@
   - 결과가 `goal/prototype-polish` 브랜치에 커밋되고 원격에 푸시된다.
 - 시작 지점
   - 저장소: `/Users/SAMSUNG/Desktop/ax-wave-uxui` (원격 jiyoonkim01/axyourbody-worksheet, 기준 브랜치 main)
-  - 작업 폴더: 그 안의 `prototype/`. 아래 명령은 모두 이 폴더에서 실행한다.
+  - 작업 폴더: 그 안의 `ax-wave-uxui/prototype/`. 아래 명령은 모두 이 폴더에서 실행한다.
   - 화면 간 흐름과 화면 안 조작은 2026-11-27 `/aztks` 작업으로 먼저 채워 두었다. 시작 기준선(`python3 -I _tools/check.py | tail -1`):
     `emoji=11 emdash=0 buzz=0 english=18 unwired=0 implied=0 flow_missing=0 numbers_added=0 build_stale=0`
 - 작업 대상
@@ -42,7 +42,7 @@
      - 로컬에 있으면 `git switch goal/prototype-polish`
      - 원격에만 있으면 `git switch --track origin/goal/prototype-polish`
      - 둘 다 없으면 main에서 `git switch -c goal/prototype-polish`
-  3. `prototype/`에 커밋하지 않은 변경이 있으면 첫 커밋으로 남긴다. 메시지: `sync: prototype after aztks interaction pass`
+  3. `ax-wave-uxui/prototype/`에 커밋하지 않은 변경이 있으면 첫 커밋으로 남긴다. 메시지: `sync: prototype after aztks interaction pass`
   4. `git push -u origin goal/prototype-polish`
 - 검토와 수정은 코드 일괄 처리가 아니라 언어 처리로 한다.
   - 화면을 직접 읽고, 문장과 배치를 화면의 목적과 문맥에 비추어 하나씩 판단한다.
@@ -99,13 +99,13 @@
   - 모든 작업은 `goal/prototype-polish` 브랜치에서만 한다.
   - main에 커밋·머지·푸시하지 않는다. 강제 푸시(`--force`)를 하지 않는다. PR을 만들지 않는다.
   - 통합은 나중에 사용자가 main 기준으로 한다.
-- 커밋에는 `prototype/` 아래 파일만 넣는다(`git add prototype`). 저장소의 `.claude/`, `screen_spec.md` 같은 다른 미추적 파일은 커밋하지 않는다.
+- 커밋에는 `ax-wave-uxui/prototype/` 아래 파일만 넣는다(`git add ax-wave-uxui/prototype`). 저장소의 `.claude/`, `screen_spec.md` 같은 다른 미추적 파일은 커밋하지 않는다.
 - 수정하지 않는 것
-  - `prototype/_baseline/`
-  - `prototype/warm_paper_editorial/DESIGN.md`
-  - `prototype/docs/goals/original-requirements/prototype-polish.md`
-  - `prototype/_tools/check.py` (새 화면을 `SCREENS`·`FLOW`에 한 줄씩 더하는 것은 허용)
-  - 저장소의 `prototype/` 밖 파일 (`worksheet.md`, `screen.md`, `screen_spec.md` 등). 읽기만 한다.
+  - `ax-wave-uxui/prototype/_baseline/`
+  - `ax-wave-uxui/prototype/warm_paper_editorial/DESIGN.md`
+  - `ax-wave-uxui/prototype/docs/goals/original-requirements/prototype-polish.md`
+  - `ax-wave-uxui/prototype/_tools/check.py` (새 화면을 `SCREENS`·`FLOW`에 한 줄씩 더하는 것은 허용)
+  - 저장소의 `ax-wave-uxui/prototype/` 밖 파일 (`worksheet.md`, `screen.md`, `screen_spec.md` 등). 읽기만 한다.
   - 바탕화면의 `stitch_project_prototyping_tool` 폴더 (예전 작업 폴더이며, 읽지도 고치지도 않는다)
 - `axyourbody-prototype.html`은 손으로 고치지 않는다. 항상 `build.py`로 만든다.
 - 하지 않는 것
